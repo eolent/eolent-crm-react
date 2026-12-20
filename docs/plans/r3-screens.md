@@ -29,8 +29,8 @@ One pull request per slice, each with tests (Vitest, jsdom), a `CHANGELOG.md` en
 
 | # | Content |
 |---|---|
-| **S0** | Repository: pnpm workspace, `@eolent/crm` package, the golden file and generated types, client and provider, `crmModule()` with menu and permissions, messages, CI (typecheck, lint, format, generated check, tests, licence scan, package check, consumer smoke), nightly check against the kit's `main`, `docs/before-release.md`, `docs/releasing.md`. |
-| **S1** | Leads: list (`ListPage`: status, source, owner, unassigned, score, search), new lead, the lead record (`RecordSection`: fields, change status, disqualify with reason, score and why, tags, history), convert, merge, erase. |
+| **S0** | Repository: pnpm workspace, `@eolent/crm` package, the golden file and generated types, client and provider, messages, CI (typecheck, lint, format, generated check, tests, licence scan, package check, consumer smoke), nightly check against the kit's `main`, `docs/before-release.md`, `docs/releasing.md`. |
+| **S1** | The module registration `crmModule()` (routes, menu, permissions) grows with each slice, starting here. Leads: list (`ListPage`: status, source, owner, unassigned, score, search), new lead, the lead record (`RecordSection`: fields, change status, disqualify with reason, score and why, tags, history), convert, merge, erase. |
 | **S2** | `CrmTimeline`, the activity dialog (call, meeting, task, note; links; attendees), mark done and reopen, delete, and the **My tasks** list; the timeline on the lead record. |
 | **S3** | E-mail: composer from a record (recipients, template, merge-field preview, warning for a suppressed address), the logged message view, threads, the **review list** of unmatched mail (link, ignore). |
 | **S4** | Opportunities: list with the flagged filter, new deal, the deal record (stages and their history, contacts, related documents, lost reason, reopen, erase), the **pipeline board**. |
