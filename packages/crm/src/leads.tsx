@@ -128,7 +128,7 @@ export function LeadsPage(): ReactNode {
       },
     ],
     // `statusName` is rebuilt on every render from the translator; `sources` follows the loaded list.
-    [t, date, sources.loaded],
+    [t, date, sources.items],
   );
   return (
     <ListPage<LeadResponse, CrmSortableProperties[LeadsPath], (typeof filterable)[number]>
@@ -439,13 +439,13 @@ function LeadWorkflow(props: { readonly lead: LeadResponse; readonly onChanged: 
         </Allowed>
       </Inline>
       <Dialog open={open === "disqualify"} title={t("crm.action.disqualify")} onClose={close}>
-        <DisqualifyForm lead={lead} onDone={done} onCancel={close} />
+        {open === "disqualify" ? <DisqualifyForm lead={lead} onDone={done} onCancel={close} /> : null}
       </Dialog>
       <Dialog open={open === "convert"} title={t("crm.action.convert")} onClose={close}>
-        <ConvertForm lead={lead} onDone={done} onCancel={close} />
+        {open === "convert" ? <ConvertForm lead={lead} onDone={done} onCancel={close} /> : null}
       </Dialog>
       <Dialog open={open === "merge"} title={t("crm.action.merge")} onClose={close}>
-        <MergeForm lead={lead} onDone={done} onCancel={close} />
+        {open === "merge" ? <MergeForm lead={lead} onDone={done} onCancel={close} /> : null}
       </Dialog>
     </>
   );

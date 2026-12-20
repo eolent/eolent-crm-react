@@ -161,9 +161,11 @@ describe("the open lead", () => {
   };
 
   it("shows the tags, the score with its entries and the status history", async () => {
-    const { client } = fakeClient(record);
+    const { client, calls } = fakeClient(record);
     await open(client);
     expect(await screen.findByText("event")).toBeTruthy();
+    // The forms of convert and merge read their choices only when opened.
+    expect(calls.some((call) => call.path === "/api/v1/crm/pipelines")).toBe(false);
     expect(await screen.findByText("Score 5")).toBeTruthy();
     expect(await screen.findByText(/5 points, created/)).toBeTruthy();
     expect(await screen.findByText(/→ New/)).toBeTruthy();
