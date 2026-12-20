@@ -1,0 +1,44 @@
+{
+  "name": "eolent-crm-react",
+  "private": true,
+  "description": "The CRM add-on module of Eolent for React: the pnpm repository of the @eolent/crm npm package.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eolent/eolent-crm-react.git"
+  },
+  "packageManager": "pnpm@10.29.2",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r run typecheck",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm api:check && pnpm test",
+    "scan:licences": "node scripts/check-licenses.ts",
+    "api:generate": "pnpm --filter @eolent/crm run generate",
+    "api:check": "pnpm --filter @eolent/crm run check:generated",
+    "api:refresh": "node scripts/refresh-api-spec.ts",
+    "check:packages": "pnpm build && node scripts/check-packages.ts",
+    "check:consumer": "node scripts/consumer-smoke.ts artifacts"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@eolent/shell": "0.2.0-alpha.13",
+    "@eslint-react/eslint-plugin": "5.30.8",
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.6",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.1",
+    "publint": "0.3.25",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.1.1"
+  }
+}
