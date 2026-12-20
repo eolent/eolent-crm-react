@@ -194,6 +194,38 @@ describe("the open lead", () => {
     expect(screen.queryByRole("button", { name: /Move to/ })).toBeNull();
   });
 
+  it("shows what a converted lead became, and offers no workflow on it", async () => {
+    const { client } = fakeClient({
+      ...record,
+      "GET /api/v1/crm/leads/{leadId}": () =>
+        lead({ status: "converted", convertedAt: "2026-12-10T10:00:00Z" }),
+    });
+    await open(client);
+    expect(await screen.findByText(/Converted /)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Convert" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Merge" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Move to/ })).toBeNull();
+  });
+
+  it("sends no membership when the company box is ticked but no company is named", async () => {
+    const { client, calls } = fakeClient({
+      ...record,
+      "GET /api/v1/crm/leads/{leadId}": () => lead({ companyName: null }),
+      "POST /api/v1/crm/leads/{leadId}/actions/convert": () => lead({ status: "converted" }),
+    });
+    await open(client);
+    fireEvent.click(await screen.findByRole("button", { name: "Convert" }));
+    const dialog = await screen.findByRole("dialog", { name: "Convert" });
+    fireEvent.click(within(dialog).getByLabelText("Also create a company"));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Convert" }));
+    await waitFor(() => {
+      expect(calls.some((call) => call.path.endsWith("/convert"))).toBe(true);
+    });
+    expect(calls.find((call) => call.path.endsWith("/convert"))?.options).toMatchObject({
+      body: { membership: false },
+    });
+  });
+
   it("converts a lead into a person and a company", async () => {
     const { client, calls } = fakeClient({
       ...record,
