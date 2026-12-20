@@ -1,6 +1,6 @@
 import { ApiError } from "@eolent/api-client";
-import { createAccess } from "@eolent/core";
-import { AccessProvider } from "@eolent/core/react";
+import { createAccess, createStaticAuthSession } from "@eolent/core";
+import { AccessProvider, AuthProvider } from "@eolent/core/react";
 import { I18nProvider, ToastProvider, createTranslator, shellMessages } from "@eolent/shell";
 import { beforeAll } from "vitest";
 import type { ReactNode } from "react";
@@ -70,6 +70,8 @@ export function Wrapper(props: {
   readonly client: CrmClient;
   readonly permissions?: readonly string[];
   readonly culture?: string;
+  /** The id of the signed-in person (default: one that is not a guid, as a person of an identity provider with another id). */
+  readonly subject?: string;
   readonly children: ReactNode;
 }): ReactNode {
   const culture = props.culture ?? "en";
@@ -84,7 +86,9 @@ export function Wrapper(props: {
         access={createAccess({ tenantId: "t", permissions: props.permissions ?? [], features: {} })}
       >
         <ToastProvider>
-          <CrmClientProvider client={props.client}>{props.children}</CrmClientProvider>
+          <AuthProvider session={createStaticAuthSession("t", { subject: props.subject ?? "someone" })}>
+            <CrmClientProvider client={props.client}>{props.children}</CrmClientProvider>
+          </AuthProvider>
         </ToastProvider>
       </AccessProvider>
     </I18nProvider>
