@@ -2,7 +2,7 @@
 
 The screens of the CRM module of [Eolent](https://github.com/eolent/eolent): leads, deals, the timeline of a record, e-mail from a record, pipelines and reports. An add-on module, released together with the .NET module [eolent-crm-dotnet](https://github.com/eolent/eolent-crm-dotnet) and with the same version.
 
-Under construction: this version has the typed client of the backend and the leads screens, the timeline and the activities; the other screens follow, in the slices of [the plan](https://github.com/eolent/eolent-crm-react/blob/main/docs/plans/r3-screens.md).
+Under construction: this version has the typed client of the backend and the leads screens, the timeline and the activities, and e-mail; the other screens follow, in the slices of [the plan](https://github.com/eolent/eolent-crm-react/blob/main/docs/plans/r3-screens.md).
 
 ## API
 
@@ -29,6 +29,12 @@ Under construction: this version has the typed client of the backend and the lea
 - `ActivityResponse` (type): An activity as the API shows it.
 - `RecordRef` (type): A record a timeline or activity belongs to.
 - `TimelineItem` (type): One entry of a timeline.
+- `EmailComposer` (function): The composer in a dialog: a one-to-one message to a lead or person, from a template or written by hand, sent for the signed-in person and logged on the record; warns about a suppressed address. Needs `Crm.Email.Send`.
+- `SendEmailButton` (function): A _Send e-mail_ button that opens the composer for a recipient; shown with `Crm.Email.Send`.
+- `EmailView` (function): One logged message in a dialog (direction, time, participants, subject, body); reads it only when opened.
+- `MailReviewPage` (function): The review list of received messages that matched nobody: link one to a record or ignore it.
+- `EmailMessageResponse` (type): A logged message as the API shows it.
+- `Recipient` (type): Who a message is written to: a lead or a person, with the address when known.
 - `crmMessages` (const): The texts of the screens by culture (`en`, `cs`); every key starts with `crm.`. Register them with `createMessageCatalog().register("crm", crmMessages)`.
 
 Source and documentation: https://github.com/eolent/eolent-crm-react. Licence: Apache-2.0.

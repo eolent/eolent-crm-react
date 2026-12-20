@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { ModuleRegistration } from "@eolent/core";
 import { MyTasksPage } from "./activities.tsx";
+import { MailReviewPage } from "./email.tsx";
 import { LeadsPage } from "./leads.tsx";
 
 /**
@@ -14,6 +15,18 @@ export function crmModule(): ModuleRegistration<ComponentType> {
       { id: "crm.leads", path: "/leads", component: LeadsPage, permission: "Crm.Leads.Read" },
       { id: "crm.lead", path: "/leads/:id", component: LeadsPage, permission: "Crm.Leads.Read" },
       { id: "crm.tasks", path: "/tasks", component: MyTasksPage, permission: "Crm.Activities.Read" },
+      {
+        id: "crm.review",
+        path: "/mail-review",
+        component: MailReviewPage,
+        permission: "Crm.Activities.Create",
+      },
+      {
+        id: "crm.review.item",
+        path: "/mail-review/:id",
+        component: MailReviewPage,
+        permission: "Crm.Activities.Create",
+      },
     ],
     menu: [
       {
@@ -31,6 +44,14 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         order: 11,
         group: "sales",
         permission: "Crm.Activities.Read",
+      },
+      {
+        id: "crm.menu.review",
+        label: "crm.menu.review",
+        route: "crm.review",
+        order: 12,
+        group: "sales",
+        permission: "Crm.Activities.Create",
       },
     ],
     create: [
