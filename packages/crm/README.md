@@ -2,7 +2,7 @@
 
 The screens of the CRM module of [Eolent](https://github.com/eolent/eolent): leads, deals, the timeline of a record, e-mail from a record, pipelines and reports. An add-on module, released together with the .NET module [eolent-crm-dotnet](https://github.com/eolent/eolent-crm-dotnet) and with the same version.
 
-Under construction: this version has the typed client of the backend and the leads screens, the timeline and the activities, and e-mail; the other screens follow, in the slices of [the plan](https://github.com/eolent/eolent-crm-react/blob/main/docs/plans/r3-screens.md).
+Under construction: this version has the typed client of the backend and the leads screens, the timeline and the activities, e-mail and deals; the other screens follow, in the slices of [the plan](https://github.com/eolent/eolent-crm-react/blob/main/docs/plans/r3-screens.md).
 
 ## API
 
@@ -35,6 +35,14 @@ Under construction: this version has the typed client of the backend and the lea
 - `MailReviewPage` (function): The review list of received messages that matched nobody: link one to a record or ignore it.
 - `EmailMessageResponse` (type): A logged message as the API shows it.
 - `Recipient` (type): Who a message is written to: a lead or a person, with the address when known.
+- `OpportunitiesPage` (function): The deals: a filtered list (pipeline, stage, state, without a next step, search), a new deal, and the selected deal (`/deals/<id>`) with its facts, the move to another stage, the stage history and the timeline.
+- `PipelineBoardPage` (function): The pipeline board: a column per open stage of the chosen pipeline with its deals, their count and value per currency; a deal moves with the button on its card.
+- `StageMove` (function): The move of a deal to another stage in a dialog; asks for the lost reason for a lost stage, and offers a closed deal no move without `Crm.Opportunities.Reopen`.
+- `useAmount` (function): Writes an amount with its currency for the culture of the person.
+- `usePipelines` (function): The pipelines of the tenant with their stages, read once, with lookups by stage id.
+- `OpportunityResponse` (type): A deal as the API shows it.
+- `PipelineResponse` (type): A pipeline with its stages.
+- `StageResponse` (type): One stage of a pipeline.
 - `crmMessages` (const): The texts of the screens by culture (`en`, `cs`); every key starts with `crm.`. Register them with `createMessageCatalog().register("crm", crmMessages)`.
 
 Source and documentation: https://github.com/eolent/eolent-crm-react. Licence: Apache-2.0.

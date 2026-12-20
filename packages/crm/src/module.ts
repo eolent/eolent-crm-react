@@ -2,6 +2,8 @@ import type { ComponentType } from "react";
 import type { ModuleRegistration } from "@eolent/core";
 import { MyTasksPage } from "./activities.tsx";
 import { MailReviewPage } from "./email.tsx";
+import { PipelineBoardPage } from "./board.tsx";
+import { OpportunitiesPage } from "./opportunities.tsx";
 import { LeadsPage } from "./leads.tsx";
 
 /**
@@ -27,6 +29,14 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         component: MailReviewPage,
         permission: "Crm.Activities.Create",
       },
+      { id: "crm.deals", path: "/deals", component: OpportunitiesPage, permission: "Crm.Opportunities.Read" },
+      {
+        id: "crm.deal",
+        path: "/deals/:id",
+        component: OpportunitiesPage,
+        permission: "Crm.Opportunities.Read",
+      },
+      { id: "crm.board", path: "/board", component: PipelineBoardPage, permission: "Crm.Opportunities.Read" },
     ],
     menu: [
       {
@@ -53,6 +63,22 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         group: "sales",
         permission: "Crm.Activities.Create",
       },
+      {
+        id: "crm.menu.deals",
+        label: "crm.menu.deals",
+        route: "crm.deals",
+        order: 20,
+        group: "sales",
+        permission: "Crm.Opportunities.Read",
+      },
+      {
+        id: "crm.menu.board",
+        label: "crm.menu.board",
+        route: "crm.board",
+        order: 21,
+        group: "sales",
+        permission: "Crm.Opportunities.Read",
+      },
     ],
     create: [
       {
@@ -60,6 +86,12 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         label: "crm.leads.new",
         route: "crm.leads",
         permission: "Crm.Leads.Create",
+      },
+      {
+        id: "crm.create.deal",
+        label: "crm.deals.new",
+        route: "crm.deals",
+        permission: "Crm.Opportunities.Create",
       },
     ],
   };
