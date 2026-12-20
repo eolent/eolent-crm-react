@@ -22,7 +22,7 @@ import type { GridColumn } from "@eolent/ui";
 import type { CrmSortableProperties } from "./api.ts";
 import { useClient } from "./client.tsx";
 import { useOptions } from "./options.ts";
-import { LeadTags } from "./tags.tsx";
+import { RecordTags } from "./tags.tsx";
 import { SendEmailButton } from "./email.tsx";
 import { CrmTimeline } from "./timeline.tsx";
 import { isFinal, leadStatuses } from "./types.ts";
@@ -367,7 +367,7 @@ function LeadDetail(props: {
           id: "tags",
           title: t("crm.tags.title"),
           permission: "Crm.Leads.Read",
-          render: (lead) => <LeadTags leadId={lead.id} readOnly={isFinal(lead)} />,
+          render: (lead) => <RecordTags recordKind="lead" recordId={lead.id} readOnly={isFinal(lead)} />,
         },
         {
           id: "timeline",

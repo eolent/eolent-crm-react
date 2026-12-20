@@ -43,6 +43,9 @@ Under construction: this version has the typed client of the backend and the lea
 - `OpportunityResponse` (type): A deal as the API shows it.
 - `PipelineResponse` (type): A pipeline with its stages.
 - `StageResponse` (type): One stage of a pipeline.
+- `CrmProfileSection` (function): What the CRM knows about a person or company of Parties, as a part for that party's record page: owner, lifecycle stage and its changes, tags, score with its entries, and the timeline. Shows nothing without `Crm.Profiles.Read`; changes need `Crm.Profiles.Update`.
+- `PartyKind` (type): `person` or `company`.
+- `ProfileResponse` (type): The CRM's profile of a party as the API shows it.
 - `crmMessages` (const): The texts of the screens by culture (`en`, `cs`); every key starts with `crm.`. Register them with `createMessageCatalog().register("crm", crmMessages)`.
 
 Source and documentation: https://github.com/eolent/eolent-crm-react. Licence: Apache-2.0.

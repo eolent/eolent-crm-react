@@ -22,3 +22,5 @@ export type { OpportunityResponse } from "./opportunities.tsx";
 export { PipelineBoardPage } from "./board.tsx";
 export { usePipelines } from "./pipelines.ts";
 export type { PipelineResponse, StageResponse } from "./pipelines.ts";
+export { CrmProfileSection } from "./profile.tsx";
+export type { PartyKind, ProfileResponse } from "./profile.tsx";

@@ -6,8 +6,14 @@ import { useChange, useResource } from "@eolent/shell/data";
 import { Badge, Button, Input, Inline, Spinner, Stack, Text } from "@eolent/ui";
 import { useClient } from "./client.tsx";
 
-/** The tags of a lead: the labels and a box to add one (up to 50 per record, the backend counts). Removing a tag waits for the backend description to declare the `label` query parameter of the delete operation. */
-export function LeadTags(props: { readonly leadId: string; readonly readOnly: boolean }): ReactNode {
+/** The tags of a record: the labels and a box to add one (up to 50 per record, the backend counts). Removing a tag waits for the backend description to declare the `label` query parameter of the delete operation. */
+export function RecordTags(props: {
+  readonly recordKind: "lead" | "opportunity" | "person" | "company";
+  readonly recordId: string;
+  readonly readOnly: boolean;
+  /** The permission that changes the tags (default `Crm.Leads.Update`). */
+  readonly permission?: string;
+}): ReactNode {
   const t = useT();
   const client = useClient();
   const change = useChange();
@@ -15,10 +21,10 @@ export function LeadTags(props: { readonly leadId: string; readonly readOnly: bo
   const tags = useResource(
     (signal) =>
       client.get("/api/v1/crm/tags/{recordKind}/{recordId}", {
-        path: { recordKind: "lead", recordId: props.leadId },
+        path: { recordKind: props.recordKind, recordId: props.recordId },
         signal,
       }),
-    [client, props.leadId],
+    [client, props.recordId],
   );
   if (tags.result.state === "loading") {
     return <Spinner label={t("crm.loading")} />;
@@ -39,7 +45,7 @@ export function LeadTags(props: { readonly leadId: string; readonly readOnly: bo
         </Inline>
       )}
       {props.readOnly ? null : (
-        <Allowed permission="Crm.Leads.Update">
+        <Allowed permission={props.permission ?? "Crm.Leads.Update"}>
           <form
             noValidate
             onSubmit={(event) => {
@@ -52,7 +58,7 @@ export function LeadTags(props: { readonly leadId: string; readonly readOnly: bo
                 .run(
                   () =>
                     client.post("/api/v1/crm/tags/{recordKind}/{recordId}", {
-                      path: { recordKind: "lead", recordId: props.leadId },
+                      path: { recordKind: props.recordKind, recordId: props.recordId },
                       body: { label: value },
                     }),
                   { failure: "toast" },
