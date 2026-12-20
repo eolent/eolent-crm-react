@@ -46,6 +46,9 @@ Under construction: this version has the typed client of the backend and the lea
 - `CrmProfileSection` (function): What the CRM knows about a person or company of Parties, as a part for that party's record page: owner, lifecycle stage and its changes, tags, score with its entries, and the timeline. Shows nothing without `Crm.Profiles.Read`; changes need `Crm.Profiles.Update`.
 - `PartyKind` (type): `person` or `company`.
 - `ProfileResponse` (type): The CRM's profile of a party as the API shows it.
+- `PipelinesPage` (function): The pipelines and their stages: a new pipeline (with starter stages), rename, turn off, and add or edit a stage (kind, position, probability). Needs `Crm.Opportunities.Read`; changes need `Crm.Pipelines.Manage`.
+- `OptionsPage` (function): The five option lists of the CRM (lead sources, lifecycle stages, disqualification and lost reasons, signal kinds): add a value, rename it, set its position, deactivate it. Changes need `Crm.Options.Manage`.
+- `optionKinds` (const): The kinds of option list `OptionsPage` offers.
 - `crmMessages` (const): The texts of the screens by culture (`en`, `cs`); every key starts with `crm.`. Register them with `createMessageCatalog().register("crm", crmMessages)`.
 
 Source and documentation: https://github.com/eolent/eolent-crm-react. Licence: Apache-2.0.
