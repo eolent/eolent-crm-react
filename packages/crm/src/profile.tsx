@@ -132,6 +132,10 @@ function ProfileFacts(props: {
         return;
       }
       version = moved.version;
+      if (owner !== (profile.ownerId ?? "")) {
+        // The owner change may still fail: reload now, so a retry starts from the stage and version the backend already holds.
+        props.onChanged();
+      }
     }
     if (owner !== (profile.ownerId ?? "")) {
       const owned = await change.run(() =>
