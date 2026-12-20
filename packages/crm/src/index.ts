@@ -12,3 +12,6 @@ export { crmMessages } from "./messages.ts";
 export { crmModule } from "./module.ts";
 export { LeadsPage } from "./leads.tsx";
 export type { LeadResponse } from "./types.ts";
+export { MyTasksPage, ActivityDialog, ActivityView, activityKinds } from "./activities.tsx";
+export { CrmTimeline } from "./timeline.tsx";
+export type { ActivityResponse, RecordRef, TimelineItem } from "./record.ts";

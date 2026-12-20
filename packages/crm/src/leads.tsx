@@ -23,6 +23,7 @@ import type { CrmSortableProperties } from "./api.ts";
 import { useClient } from "./client.tsx";
 import { useOptions } from "./options.ts";
 import { LeadTags } from "./tags.tsx";
+import { CrmTimeline } from "./timeline.tsx";
 import { isFinal, leadStatuses } from "./types.ts";
 import type { LeadResponse } from "./types.ts";
 
@@ -356,6 +357,12 @@ function LeadDetail(props: {
           title: t("crm.tags.title"),
           permission: "Crm.Leads.Read",
           render: (lead) => <LeadTags leadId={lead.id} readOnly={isFinal(lead)} />,
+        },
+        {
+          id: "timeline",
+          title: t("crm.timeline.title"),
+          permission: "Crm.Activities.Read",
+          render: (lead) => <CrmTimeline record={{ kind: "lead", id: lead.id }} />,
         },
         {
           id: "score",
