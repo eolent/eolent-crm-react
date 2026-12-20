@@ -4,6 +4,8 @@ import { MyTasksPage } from "./activities.tsx";
 import { MailReviewPage } from "./email.tsx";
 import { PipelineBoardPage } from "./board.tsx";
 import { OpportunitiesPage } from "./opportunities.tsx";
+import { OptionsPage } from "./option-settings.tsx";
+import { PipelinesPage } from "./pipeline-settings.tsx";
 import { LeadsPage } from "./leads.tsx";
 
 /**
@@ -37,6 +39,19 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         permission: "Crm.Opportunities.Read",
       },
       { id: "crm.board", path: "/board", component: PipelineBoardPage, permission: "Crm.Opportunities.Read" },
+      {
+        id: "crm.pipelines",
+        path: "/pipelines",
+        component: PipelinesPage,
+        permission: "Crm.Opportunities.Read",
+      },
+      {
+        id: "crm.pipeline",
+        path: "/pipelines/:id",
+        component: PipelinesPage,
+        permission: "Crm.Opportunities.Read",
+      },
+      { id: "crm.options", path: "/options", component: OptionsPage, permission: "Crm.Options.Manage" },
     ],
     menu: [
       {
@@ -78,6 +93,22 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         order: 21,
         group: "sales",
         permission: "Crm.Opportunities.Read",
+      },
+      {
+        id: "crm.menu.pipelines",
+        label: "crm.menu.pipelines",
+        route: "crm.pipelines",
+        order: 90,
+        group: "settings",
+        permission: "Crm.Opportunities.Read",
+      },
+      {
+        id: "crm.menu.options",
+        label: "crm.menu.options",
+        route: "crm.options",
+        order: 91,
+        group: "settings",
+        permission: "Crm.Options.Manage",
       },
     ],
     create: [

@@ -24,3 +24,5 @@ export { usePipelines } from "./pipelines.ts";
 export type { PipelineResponse, StageResponse } from "./pipelines.ts";
 export { CrmProfileSection } from "./profile.tsx";
 export type { PartyKind, ProfileResponse } from "./profile.tsx";
+export { PipelinesPage } from "./pipeline-settings.tsx";
+export { OptionsPage, optionKinds } from "./option-settings.tsx";
