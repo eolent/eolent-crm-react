@@ -1,0 +1,87 @@
+import { useState } from "react";
+import type { ReactNode } from "react";
+import { Allowed } from "@eolent/core/react";
+import { ProblemAlert, useT } from "@eolent/shell";
+import { useChange, useResource } from "@eolent/shell/data";
+import { Badge, Button, Input, Inline, Spinner, Stack, Text } from "@eolent/ui";
+import { useClient } from "./client.tsx";
+
+/** The tags of a lead: the labels and a box to add one (up to 50 per record, the backend counts). Removing a tag waits for the backend description to declare the `label` query parameter of the delete operation. */
+export function LeadTags(props: { readonly leadId: string; readonly readOnly: boolean }): ReactNode {
+  const t = useT();
+  const client = useClient();
+  const change = useChange();
+  const [label, setLabel] = useState("");
+  const tags = useResource(
+    (signal) =>
+      client.get("/api/v1/crm/tags/{recordKind}/{recordId}", {
+        path: { recordKind: "lead", recordId: props.leadId },
+        signal,
+      }),
+    [client, props.leadId],
+  );
+  if (tags.result.state === "loading") {
+    return <Spinner label={t("crm.loading")} />;
+  }
+  if (tags.result.state === "failed") {
+    return <ProblemAlert problem={tags.result.problem} onRetry={tags.reload} />;
+  }
+  const items = tags.result.value.tags;
+  return (
+    <Stack>
+      {items.length === 0 ? (
+        <Text tone="muted">{t("crm.tags.none")}</Text>
+      ) : (
+        <Inline>
+          {items.map((tag) => (
+            <Badge key={tag}>{tag}</Badge>
+          ))}
+        </Inline>
+      )}
+      {props.readOnly ? null : (
+        <Allowed permission="Crm.Leads.Update">
+          <form
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault();
+              const value = label.trim();
+              if (value === "") {
+                return;
+              }
+              void change
+                .run(
+                  () =>
+                    client.post("/api/v1/crm/tags/{recordKind}/{recordId}", {
+                      path: { recordKind: "lead", recordId: props.leadId },
+                      body: { label: value },
+                    }),
+                  { failure: "toast" },
+                )
+                .then((result) => {
+                  if (result !== undefined) {
+                    setLabel("");
+                    tags.reload();
+                  }
+                });
+            }}
+          >
+            <Inline>
+              <Input
+                aria-label={t("crm.tags.add")}
+                placeholder={t("crm.tags.add")}
+                maxLength={50}
+                value={label}
+                onChange={(event) => {
+                  setLabel(event.target.value);
+                }}
+              />
+              <Button type="submit" variant="outline" disabled={change.pending}>
+                {t("crm.tags.addButton")}
+              </Button>
+            </Inline>
+          </form>
+        </Allowed>
+      )}
+    </Stack>
+  );
+}
