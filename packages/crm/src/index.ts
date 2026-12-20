@@ -17,3 +17,8 @@ export { CrmTimeline } from "./timeline.tsx";
 export type { ActivityResponse, RecordRef, TimelineItem } from "./record.ts";
 export { EmailComposer, EmailView, MailReviewPage, SendEmailButton } from "./email.tsx";
 export type { EmailMessageResponse, Recipient } from "./email.tsx";
+export { OpportunitiesPage, StageMove, useAmount } from "./opportunities.tsx";
+export type { OpportunityResponse } from "./opportunities.tsx";
+export { PipelineBoardPage } from "./board.tsx";
+export { usePipelines } from "./pipelines.ts";
+export type { PipelineResponse, StageResponse } from "./pipelines.ts";
