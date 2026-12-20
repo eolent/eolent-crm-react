@@ -17,7 +17,7 @@ import {
 import { useChange, useResource } from "@eolent/shell/data";
 import { Fields, FormActions, useValidation } from "@eolent/shell/forms";
 import type { FieldSpec, Values } from "@eolent/shell/forms";
-import { Badge, Button, Choice, Dialog, Inline, Spinner, Stack, Text } from "@eolent/ui";
+import { Badge, Button, Choice, Dialog, Inline, Input, Spinner, Stack, Text } from "@eolent/ui";
 import type { GridColumn } from "@eolent/ui";
 import type { CrmSortableProperties } from "./api.ts";
 import { useClient } from "./client.tsx";
@@ -129,7 +129,7 @@ export function LeadsPage(): ReactNode {
       },
     ],
     // `statusName` is rebuilt on every render from the translator; `sources` follows the loaded list.
-    [t, date, sources.loaded],
+    [t, date, sources.items],
   );
   return (
     <ListPage<LeadResponse, CrmSortableProperties[LeadsPath], (typeof filterable)[number]>
@@ -446,13 +446,13 @@ function LeadWorkflow(props: { readonly lead: LeadResponse; readonly onChanged: 
         </Allowed>
       </Inline>
       <Dialog open={open === "disqualify"} title={t("crm.action.disqualify")} onClose={close}>
-        <DisqualifyForm lead={lead} onDone={done} onCancel={close} />
+        {open === "disqualify" ? <DisqualifyForm lead={lead} onDone={done} onCancel={close} /> : null}
       </Dialog>
       <Dialog open={open === "convert"} title={t("crm.action.convert")} onClose={close}>
-        <ConvertForm lead={lead} onDone={done} onCancel={close} />
+        {open === "convert" ? <ConvertForm lead={lead} onDone={done} onCancel={close} /> : null}
       </Dialog>
       <Dialog open={open === "merge"} title={t("crm.action.merge")} onClose={close}>
-        <MergeForm lead={lead} onDone={done} onCancel={close} />
+        {open === "merge" ? <MergeForm lead={lead} onDone={done} onCancel={close} /> : null}
       </Dialog>
     </>
   );
@@ -581,6 +581,8 @@ function ConvertForm(props: {
   const all = pipelines.result.state === "done" ? pipelines.result.value.items.filter((p) => p.active) : [];
   const pipeline = all.find((p) => p.id === values.pipelineId) ?? all[0];
   const openStages = (pipeline?.stages ?? []).filter((stage) => stage.kind === "open");
+  // A stage picked before the pipeline changed belongs to the old pipeline: only a stage of the current one counts.
+  const stageId = openStages.find((stage) => stage.id === values.stageId)?.id ?? openStages[0]?.id ?? null;
   const specs = useMemo<readonly FieldSpec[]>(
     () => [
       { name: "firstName", label: t("crm.convert.firstName"), required: true, maxLength: 100 },
@@ -653,7 +655,7 @@ function ConvertForm(props: {
                   ? {
                       name: orNull(values.dealName),
                       pipelineId: pipeline?.id ?? null,
-                      stageId: orNull(values.stageId) ?? openStages[0]?.id ?? null,
+                      stageId,
                       value: null,
                       currency: null,
                       expectedClose: null,
@@ -668,7 +670,7 @@ function ConvertForm(props: {
                     },
                 relationshipCode: null,
                 position: null,
-                membership: withCompany,
+                membership: withCompany && orNull(values.companyName) !== null,
               },
               headers: { "If-Match": ifMatch(lead), "Idempotency-Key": key },
             }),
@@ -723,7 +725,7 @@ function ConvertForm(props: {
             values={{
               ...values,
               pipelineId: pipeline?.id ?? "",
-              stageId: orNull(values.stageId) ?? openStages[0]?.id ?? "",
+              stageId: stageId ?? "",
             }}
             errors={{}}
             disabled={change.pending}
@@ -744,14 +746,20 @@ function MergeForm(props: {
   const client = useClient();
   const change = useChange();
   const [other, setOther] = useState("");
+  const [search, setSearch] = useState("");
+  // The candidates are found by search (name, e-mail or company), 25 at a time: a long list cannot be scrolled, and a lead that is final cannot take part.
   const candidates = useResource(
-    (signal) => client.get("/api/v1/crm/leads", { query: { limit: 100 }, signal }),
-    [client],
+    (signal) =>
+      client.get("/api/v1/crm/leads", {
+        query: { limit: 25, ...(search.trim() === "" ? {} : { q: search.trim() }) },
+        signal,
+      }),
+    [client, search],
   );
   const choices =
     candidates.result.state === "done"
       ? candidates.result.value.items
-          .filter((candidate) => candidate.id !== props.lead.id)
+          .filter((candidate) => candidate.id !== props.lead.id && !isFinal(candidate))
           .map((candidate) => ({ value: candidate.id, label: leadLabel(candidate) }))
       : [];
   const specs: readonly FieldSpec[] = [
@@ -790,6 +798,14 @@ function MergeForm(props: {
       }}
     >
       <Text tone="muted">{t("crm.merge.warning")}</Text>
+      <Input
+        aria-label={t("crm.merge.search")}
+        placeholder={t("crm.merge.search")}
+        value={search}
+        onChange={(event) => {
+          setSearch(event.target.value);
+        }}
+      />
       <Fields
         prefix="merge"
         specs={specs}
@@ -827,7 +843,7 @@ function LeadScore(props: { readonly leadId: string; readonly version: string })
       ) : (
         <ul>
           {entries.map((entry) => (
-            <li key={`${entry.ruleId}:${entry.triggerKey}`}>
+            <li key={`${entry.ruleId}:${entry.triggerKey}:${entry.createdAt}`}>
               {t(entry.live ? "crm.score.entry" : "crm.score.entryExpired", {
                 points: entry.points,
                 trigger: entry.triggerKey,

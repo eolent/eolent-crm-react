@@ -95,6 +95,7 @@ export const crmMessages: Readonly<Record<string, Readonly<Record<string, string
     "crm.convert.dealName": "Deal name",
     "crm.merge.other": "Lead to merge into this one",
     "crm.merge.help": "The other lead is kept as history and points here.",
+    "crm.merge.search": "Find the lead by name, e-mail or company",
     "crm.merge.warning":
       "This lead keeps its own facts and gains the activities, signals, scores and tags of the other. A merge cannot be undone.",
     "crm.workflow.convertedAt": "Converted {at}.",
@@ -207,6 +208,7 @@ export const crmMessages: Readonly<Record<string, Readonly<Record<string, string
     "crm.convert.dealName": "Název obchodu",
     "crm.merge.other": "Lead, který se sloučí do tohoto",
     "crm.merge.help": "Druhý lead zůstane jako historie a odkazuje sem.",
+    "crm.merge.search": "Najděte lead podle jména, e-mailu nebo firmy",
     "crm.merge.warning":
       "Tento lead si ponechá svá data a získá aktivity, signály, skóre a štítky druhého. Sloučení nejde vrátit zpět.",
     "crm.workflow.convertedAt": "Převedeno {at}.",
