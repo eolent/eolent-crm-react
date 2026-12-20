@@ -23,6 +23,7 @@ import type { CrmSortableProperties } from "./api.ts";
 import { useClient } from "./client.tsx";
 import { useOptions } from "./options.ts";
 import { LeadTags } from "./tags.tsx";
+import { SendEmailButton } from "./email.tsx";
 import { CrmTimeline } from "./timeline.tsx";
 import { isFinal, leadStatuses } from "./types.ts";
 import type { LeadResponse } from "./types.ts";
@@ -350,7 +351,17 @@ function LeadDetail(props: {
         {
           id: "workflow",
           permission: "Crm.Leads.Read",
-          render: (lead, changed) => <LeadWorkflow lead={lead} onChanged={changed} />,
+          render: (lead, changed) => (
+            <>
+              <LeadWorkflow lead={lead} onChanged={changed} />
+              {isFinal(lead) || lead.email === null ? null : (
+                <SendEmailButton
+                  recipient={{ kind: "lead", id: lead.id, address: lead.email }}
+                  onSent={changed}
+                />
+              )}
+            </>
+          ),
         },
         {
           id: "tags",
