@@ -1,0 +1,53 @@
+name: Against kit main
+
+# Every night, the screens are checked against the kit as it is on eolent-react's main branch, not as released: a change there that breaks this module shows here before the kit is released (ADD-ONS-OUT-OF-KERNEL plan, step 3).
+# The kit packages are packed from that checkout and installed in place of the released ones; nothing is committed or published.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  # A change to this check is tried on its pull request.
+  pull_request:
+    paths: [.github/workflows/kit-main.yml, scripts/use-kit-tarballs.ts]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check (kit main)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          repository: eolent/eolent-react
+          ref: main
+          path: kit
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Pack the kit from main
+        working-directory: kit
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm check:packages
+          echo "The kit at $(git rev-parse HEAD)"
+      # Out of the checkout, so that the lint, the tests and the type check of this repository do not see the kit's sources.
+      - name: Keep only the packed packages
+        run: |
+          mv kit/artifacts "$RUNNER_TEMP/kit"
+          rm -rf kit
+      - name: Use those packages
+        run: |
+          node scripts/use-kit-tarballs.ts "$RUNNER_TEMP/kit"
+          pnpm install --no-frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm check:packages
