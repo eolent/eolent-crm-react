@@ -1096,6 +1096,11 @@ export interface operations {
                             createdAt: string;
                             /** Format: date-time */
                             updatedAt: string;
+                            /**
+                             * Format: uuid
+                             * @default null
+                             */
+                            emailMessageId?: string | null;
                         }[];
                         nextCursor: string | null;
                         /** @default null */
@@ -1250,6 +1255,11 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        /**
+                         * Format: uuid
+                         * @default null
+                         */
+                        emailMessageId?: string | null;
                     };
                 };
             };
@@ -1360,6 +1370,11 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        /**
+                         * Format: uuid
+                         * @default null
+                         */
+                        emailMessageId?: string | null;
                     };
                 };
             };
@@ -1553,6 +1568,11 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        /**
+                         * Format: uuid
+                         * @default null
+                         */
+                        emailMessageId?: string | null;
                     };
                 };
             };
@@ -1690,6 +1710,11 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        /**
+                         * Format: uuid
+                         * @default null
+                         */
+                        emailMessageId?: string | null;
                     };
                 };
             };
@@ -1840,6 +1865,11 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        /**
+                         * Format: uuid
+                         * @default null
+                         */
+                        emailMessageId?: string | null;
                     };
                 };
             };
@@ -1910,7 +1940,10 @@ export interface operations {
     };
     crmConsentList: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The address to read the consent records of. */
+                address: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2121,7 +2154,12 @@ export interface operations {
     };
     crmEmailTemplatesList: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only this language. */
+                language?: string;
+                /** @description Also the turned-off templates. */
+                includeInactive?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -6132,7 +6170,10 @@ export interface operations {
     };
     crmOptionsList: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Also the turned-off values. */
+                includeInactive?: boolean;
+            };
             header?: never;
             path: {
                 kind: string;
@@ -6422,7 +6463,10 @@ export interface operations {
     };
     crmPipelinesList: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Also the turned-off pipelines. */
+                includeInactive?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -8548,7 +8592,10 @@ export interface operations {
     };
     crmTagsRemove: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The tag to remove. */
+                label: string;
+            };
             header?: never;
             path: {
                 recordKind: string;

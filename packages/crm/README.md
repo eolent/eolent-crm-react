@@ -49,6 +49,15 @@ Under construction: this version has the typed client of the backend and the lea
 - `PipelinesPage` (function): The pipelines and their stages: a new pipeline (with starter stages), rename, turn off, and add or edit a stage (kind, position, probability). Needs `Crm.Opportunities.Read`; changes need `Crm.Pipelines.Manage`.
 - `OptionsPage` (function): The five option lists of the CRM (lead sources, lifecycle stages, disqualification and lost reasons, signal kinds): add a value, rename it, set its position, deactivate it. Changes need `Crm.Options.Manage`.
 - `optionKinds` (const): The kinds of option list `OptionsPage` offers.
+- `EmailTemplatesPage` (function): The e-mail templates by name and language, with the turned-off ones: add and change (subject and text with the fixed merge fields, purpose, on or off). Listing needs `Crm.Email.Send`; changes need `Crm.Email.Templates.Manage`.
+- `MailboxesPage` (function): The mailboxes the CRM reads incoming mail from: add, change (server, port, user, folders, on or off; a new password is sent when typed and never shown), remove after a question. Needs `Crm.Mailboxes.Manage`.
+- `RulesPage` (function): The rules in the order they run (score, assign, stage, nurture): add, rename, reorder, switch on or off, and the condition and action as JSON; a rule the module switched off shows why. Needs `Crm.Rules.Manage`.
+- `ruleKinds` (const): The kinds of rule `RulesPage` creates.
+- `ConsentPage` (function): The consent records of an address (record, withdraw) and the suppressed addresses (add, remove). Reading needs `Crm.Consent.Read`; changes `Crm.Consent.Manage`.
+- `AdminPage` (function): The shape of the module's settings pages: a table, _Add_ and _Edit_ in a dialog, an optional _Remove_ after a question; for a host's own settings page that looks the same.
+- `AdminForm` (function): The form inside an `AdminPage` dialog: validated fields, a password box when given, and the call run through `useChange`.
+- `AdminColumn` (interface): A column of an `AdminPage` table.
+- `AdminFormProps` (interface): What an `AdminPage` gives its form: the item (none for a new one), `onDone` and `onCancel`.
 - `crmMessages` (const): The texts of the screens by culture (`en`, `cs`); every key starts with `crm.`. Register them with `createMessageCatalog().register("crm", crmMessages)`.
 
 Source and documentation: https://github.com/eolent/eolent-crm-react. Licence: Apache-2.0.

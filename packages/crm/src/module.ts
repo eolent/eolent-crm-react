@@ -4,6 +4,7 @@ import { MyTasksPage } from "./activities.tsx";
 import { MailReviewPage } from "./email.tsx";
 import { PipelineBoardPage } from "./board.tsx";
 import { OpportunitiesPage } from "./opportunities.tsx";
+import { ConsentPage, EmailTemplatesPage, MailboxesPage, RulesPage } from "./mail-settings.tsx";
 import { OptionsPage } from "./option-settings.tsx";
 import { PipelinesPage } from "./pipeline-settings.tsx";
 import { LeadsPage } from "./leads.tsx";
@@ -52,6 +53,20 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         permission: "Crm.Opportunities.Read",
       },
       { id: "crm.options", path: "/options", component: OptionsPage, permission: "Crm.Options.Manage" },
+      {
+        id: "crm.templates",
+        path: "/email-templates",
+        component: EmailTemplatesPage,
+        permission: "Crm.Email.Send",
+      },
+      {
+        id: "crm.mailboxes",
+        path: "/mailboxes",
+        component: MailboxesPage,
+        permission: "Crm.Mailboxes.Manage",
+      },
+      { id: "crm.rules", path: "/rules", component: RulesPage, permission: "Crm.Rules.Manage" },
+      { id: "crm.consent", path: "/consent", component: ConsentPage, permission: "Crm.Consent.Read" },
     ],
     menu: [
       {
@@ -109,6 +124,38 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         order: 91,
         group: "settings",
         permission: "Crm.Options.Manage",
+      },
+      {
+        id: "crm.menu.templates",
+        label: "crm.menu.templates",
+        route: "crm.templates",
+        order: 92,
+        group: "settings",
+        permission: "Crm.Email.Send",
+      },
+      {
+        id: "crm.menu.mailboxes",
+        label: "crm.menu.mailboxes",
+        route: "crm.mailboxes",
+        order: 93,
+        group: "settings",
+        permission: "Crm.Mailboxes.Manage",
+      },
+      {
+        id: "crm.menu.rules",
+        label: "crm.menu.rules",
+        route: "crm.rules",
+        order: 94,
+        group: "settings",
+        permission: "Crm.Rules.Manage",
+      },
+      {
+        id: "crm.menu.consent",
+        label: "crm.menu.consent",
+        route: "crm.consent",
+        order: 95,
+        group: "settings",
+        permission: "Crm.Consent.Read",
       },
     ],
     create: [
