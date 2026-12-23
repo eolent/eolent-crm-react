@@ -2,7 +2,7 @@
 
 The screens of the CRM module of [Eolent](https://github.com/eolent/eolent): leads, deals, the timeline of a record, e-mail from a record, pipelines and reports. An add-on module, released together with the .NET module [eolent-crm-dotnet](https://github.com/eolent/eolent-crm-dotnet) and with the same version.
 
-Under construction: this version has the typed client of the backend and the leads screens, the timeline and the activities, e-mail and deals; the other screens follow, in the slices of [the plan](https://github.com/eolent/eolent-crm-react/blob/main/docs/plans/r3-screens.md).
+All screens of [the plan](https://github.com/eolent/eolent-crm-react/blob/main/docs/plans/r3-screens.md) are here; see [using it](https://github.com/eolent/eolent-crm-react/blob/main/docs/using.md) for wiring, permissions and the known limits.
 
 ## API
 
