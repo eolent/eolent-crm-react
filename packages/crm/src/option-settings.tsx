@@ -7,6 +7,7 @@ import { useChange, useResource } from "@eolent/shell/data";
 import { Fields, FormActions, useValidation } from "@eolent/shell/forms";
 import type { FieldSpec, Values } from "@eolent/shell/forms";
 import {
+  Badge,
   Button,
   Dialog,
   Heading,
@@ -39,7 +40,7 @@ const languages = ["en", "cs"] as const;
 
 /**
  * The option lists of the tenant: lead sources, lifecycle stages, disqualification reasons, lost reasons and signal kinds. A value has a code (kept) and a name per language, a position and an active flag; one in use is deactivated, never
- * removed. `Crm.Options.Manage` changes them. (A deactivated value leaves the page: the description of the list operation has no `includeInactive` yet, so turning one on again waits for it.)
+ * removed. `Crm.Options.Manage` changes them. A deactivated value stays on the page, marked, and can be turned on again.
  */
 export function OptionsPage(): ReactNode {
   const t = useT();
@@ -47,7 +48,8 @@ export function OptionsPage(): ReactNode {
   const [{ kind: chosen }, setSearch] = useSearchState({ kind: "lead-source" });
   const kind = optionKinds.find((candidate) => candidate === chosen) ?? "lead-source";
   const values = useResource(
-    (signal) => client.get("/api/v1/crm/options/{kind}", { path: { kind }, signal }),
+    (signal) =>
+      client.get("/api/v1/crm/options/{kind}", { path: { kind }, query: { includeInactive: true }, signal }),
     [client, kind],
   );
   const [editing, setEditing] = useState<OptionValue | "new" | undefined>(undefined);
@@ -93,6 +95,7 @@ export function OptionsPage(): ReactNode {
                 <TableHeader key={language}>{t(`crm.options.name.${language}`)}</TableHeader>
               ))}
               <TableHeader>{t("crm.options.position")}</TableHeader>
+              <TableHeader>{t("crm.field.state")}</TableHeader>
               <TableHeader>{t("crm.options.actions")}</TableHeader>
             </TableRow>
           </TableHead>
@@ -106,6 +109,11 @@ export function OptionsPage(): ReactNode {
                     <TableCell key={language}>{names[language] ?? ""}</TableCell>
                   ))}
                   <TableCell>{item.position}</TableCell>
+                  <TableCell>
+                    <Badge variant={item.active ? "success" : "outline"}>
+                      {item.active ? t("crm.state.active") : t("crm.state.inactive")}
+                    </Badge>
+                  </TableCell>
                   <TableCell>
                     <Allowed permission="Crm.Options.Manage">
                       <Button
@@ -254,7 +262,7 @@ function OptionForm(props: {
                   .run((key) =>
                     client.patch("/api/v1/crm/option-values/{optionId}", {
                       path: { optionId: value.id },
-                      body: { names: null, position: null, active: false },
+                      body: { names: null, position: null, active: !value.active },
                       headers: { "If-Match": ifMatch(value), "Idempotency-Key": key },
                     }),
                   )
@@ -265,7 +273,7 @@ function OptionForm(props: {
                   });
               }}
             >
-              {t("crm.options.deactivate")}
+              {value.active ? t("crm.options.deactivate") : t("crm.options.activate")}
             </Button>
           )}
           <Button variant="outline" disabled={change.pending} onClick={props.onCancel}>
