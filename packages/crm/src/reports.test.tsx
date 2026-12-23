@@ -57,4 +57,18 @@ describe("ReportsPage", () => {
     fireEvent.change(screen.getByLabelText<HTMLInputElement>("Owner"), { target: { value: "nope" } });
     expect(await screen.findByText("The owner is an id (a guid).")).toBeTruthy();
   });
+
+  it("does not ask the backend while a date is missing", async () => {
+    const { client, calls } = fakeClient(answers);
+    render(
+      <Wrapper client={client} permissions={["Crm.Reports.Read"]}>
+        <ReportsPage />
+      </Wrapper>,
+    );
+    await screen.findByText("Proposal");
+    const before = calls.length;
+    fireEvent.change(screen.getByLabelText<HTMLInputElement>("From"), { target: { value: "" } });
+    expect(await screen.findByText("Choose both dates, the first not after the second.")).toBeTruthy();
+    expect(calls.length).toBe(before);
+  });
 });
