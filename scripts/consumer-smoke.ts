@@ -37,11 +37,18 @@ run("npm", [
 mkdirSync(join(project, "src"));
 writeFileSync(
   join(project, "src", "index.ts"),
-  `import { createCrmClient, CrmClientProvider } from "@eolent/crm";
+  `import { createCrmClient, CrmClientProvider, crmMessages, crmModule, CrmTimeline } from "@eolent/crm";
 import type { CrmClient } from "@eolent/crm";
+import { createModuleRegistry } from "@eolent/core";
+import { createMessageCatalog } from "@eolent/shell/data";
 
+// A host that registers the module the way using.md says.
 const client: CrmClient = createCrmClient({ baseUrl: "https://api.example.com" });
-export const used = [client, CrmClientProvider];
+const registry = createModuleRegistry();
+registry.register(crmModule());
+const catalog = createMessageCatalog();
+catalog.register("crm", crmMessages);
+export const used = [client, CrmClientProvider, CrmTimeline, registry, catalog];
 `,
 );
 writeFileSync(

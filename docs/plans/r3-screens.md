@@ -41,7 +41,7 @@ One pull request per slice, each with tests (Vitest, jsdom), a `CHANGELOG.md` en
 | **S7** | Reports: pipeline, conversion by source, sales figures, activity, stale deals, lifecycle funnel, with the date range and the filters each report accepts (the backend refuses the others, so the page shows only those).                                                                                                             |
 | **S8** | Documentation for R4: the README as API reference, the consumer smoke test with a host that registers the module, the agent guide for the screens, the list of what the release (R4) switches.                                                                                                                                       |
 
-S0 and S1 are built in the session that merges this plan; later slices follow in order. A slice that finds the backend lacking something stops and says so (a backend pull request with its own note) rather than working around it.
+Status: S0 to S8 are built (S6 in three pull requests, S6c using the backend parameters declared by eolent-crm-dotnet#28; S7 needed the typed report responses of #29). A slice that finds the backend lacking something stops and says so (a backend pull request with its own note) rather than working around it.
 
 ## Release
 
