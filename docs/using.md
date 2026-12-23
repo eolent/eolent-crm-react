@@ -39,7 +39,7 @@ Menu entries go to the groups `sales` and `settings`; a person without the permi
 
 - `CrmTimeline` takes a `record` (`{ kind: "lead" | "person" | "company" | "opportunity", id }`, or `{ kind: "external", module, entityType, entityId }` for a record of another module) and shows its timeline, newest first, with _Log an activity_. Without `Crm.Activities.Read` it renders nothing and reads nothing, so another module can add it without a hard dependency.
 - `CrmProfileSection` (props `partyKind` and `partyId`) shows what the CRM knows about a person or company of Parties (owner, lifecycle stage, tags, score and why, the timeline). Nothing without `Crm.Profiles.Read`.
-- `SendEmailButton`, `ActivityDialog`, `StageMove` and `RecordTags` are exported for the same reason.
+- `SendEmailButton`, `ActivityDialog` and `StageMove` are exported for the same reason.
 
 ### Left for R4: the Parties pages
 
