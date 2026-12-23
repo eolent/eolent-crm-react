@@ -59,6 +59,8 @@ export function AdminPage<T extends { readonly id: string }>(props: {
     readonly run: (item: T, key: string) => Promise<unknown>;
   };
   readonly above?: ReactNode;
+  /** False for a list whose rows are only added and removed (no _Edit_ button). Default true. */
+  readonly editable?: boolean;
   readonly none: string;
 }): ReactNode {
   const t = useT();
@@ -109,16 +111,18 @@ export function AdminPage<T extends { readonly id: string }>(props: {
                 <TableCell>
                   <Allowed permission={props.permission}>
                     <Inline>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={props.editLabel(item)}
-                        onClick={() => {
-                          setEditing(item);
-                        }}
-                      >
-                        {t("crm.stage.editButton")}
-                      </Button>
+                      {props.editable === false ? null : (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={props.editLabel(item)}
+                          onClick={() => {
+                            setEditing(item);
+                          }}
+                        >
+                          {t("crm.stage.editButton")}
+                        </Button>
+                      )}
                       {props.remove === undefined ? null : (
                         <Button
                           variant="ghost"
