@@ -58,6 +58,9 @@ Under construction: this version has the typed client of the backend and the lea
 - `AdminForm` (function): The form inside an `AdminPage` dialog: validated fields, a password box when given, and the call run through `useChange`.
 - `AdminColumn` (interface): A column of an `AdminPage` table.
 - `AdminFormProps` (interface): What an `AdminPage` gives its form: the item (none for a new one), `onDone` and `onCancel`.
+- `ReportsPage` (function): The six reports (pipeline, sales, conversion by source, activity, stale deals, lifecycle funnel) with the filters each takes (range, owner, pipeline, source); the report is kept in the address (`?report=`). Needs `Crm.Reports.Read`.
+- `reportKinds` (const): The reports `ReportsPage` offers.
+- `ReportKind` (type): One of them.
 - `crmMessages` (const): The texts of the screens by culture (`en`, `cs`); every key starts with `crm.`. Register them with `createMessageCatalog().register("crm", crmMessages)`.
 
 Source and documentation: https://github.com/eolent/eolent-crm-react. Licence: Apache-2.0.

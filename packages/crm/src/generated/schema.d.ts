@@ -7225,7 +7225,21 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        done: {
+                            /** Format: uuid */
+                            ownerId: string | null;
+                            kind: string;
+                            done: number;
+                        }[];
+                        overdueTasks: {
+                            /** Format: uuid */
+                            ownerId: string | null;
+                            count: number;
+                        }[];
+                    };
+                };
             };
             /** @description The request is malformed or fails validation, or a tenant is required. */
             400: {
@@ -7279,7 +7293,17 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        items: {
+                            source: string;
+                            leads: number;
+                            qualified: number;
+                            converted: number;
+                            convertedWithWon: number;
+                        }[];
+                    };
+                };
             };
             /** @description The request is malformed or fails validation, or a tenant is required. */
             400: {
@@ -7331,7 +7355,20 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        stages: {
+                            stage: string;
+                            entered: number;
+                        }[];
+                        transitions: {
+                            from: string | null;
+                            to: string;
+                            count: number;
+                            medianDays: number;
+                        }[];
+                    };
+                };
             };
             /** @description The request is malformed or fails validation, or a tenant is required. */
             400: {
@@ -7387,7 +7424,26 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            stageId: string;
+                            /** Format: uuid */
+                            pipelineId: string;
+                            name: string;
+                            kind: string;
+                            count: number;
+                            unvalued: number;
+                            totals: {
+                                currency: string | null;
+                                count: number;
+                                value: number;
+                                weighted: number;
+                            }[];
+                        }[];
+                    };
+                };
             };
             /** @description The request is malformed or fails validation, or a tenant is required. */
             400: {
@@ -7443,7 +7499,22 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        won: number;
+                        lost: number;
+                        winRate: number | null;
+                        open: number;
+                        currencies: {
+                            currency: string | null;
+                            won: number;
+                            averageWonValue: number | null;
+                            averageCycleDays: number | null;
+                            medianCycleDays: number | null;
+                            velocity: number | null;
+                        }[];
+                    };
+                };
             };
             /** @description The request is malformed or fails validation, or a tenant is required. */
             400: {
@@ -7495,7 +7566,26 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            /** Format: uuid */
+                            ownerId: string | null;
+                            /** Format: uuid */
+                            pipelineId: string;
+                            /** Format: uuid */
+                            stageId: string;
+                            noNextStep: boolean;
+                            noRecentActivity: boolean;
+                            /** Format: date-time */
+                            lastActivityAt: string | null;
+                        }[];
+                        truncated: boolean;
+                    };
+                };
             };
             /** @description The request is malformed or fails validation, or a tenant is required. */
             400: {
