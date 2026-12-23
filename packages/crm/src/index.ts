@@ -26,3 +26,6 @@ export { CrmProfileSection } from "./profile.tsx";
 export type { PartyKind, ProfileResponse } from "./profile.tsx";
 export { PipelinesPage } from "./pipeline-settings.tsx";
 export { OptionsPage, optionKinds } from "./option-settings.tsx";
+export { ConsentPage, EmailTemplatesPage, MailboxesPage, RulesPage, ruleKinds } from "./mail-settings.tsx";
+export { AdminPage, AdminForm } from "./admin-page.tsx";
+export type { AdminColumn, AdminFormProps } from "./admin-page.tsx";
