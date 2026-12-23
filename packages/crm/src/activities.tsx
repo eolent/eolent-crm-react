@@ -219,7 +219,7 @@ function ActivityBody(props: {
       <Text tone="muted">{dateTime(when)}</Text>
       {item.location === null ? null : <Text>{item.location}</Text>}
       {item.body === null ? null : <Text>{item.body}</Text>}
-      {item.emailMessageId === null ? null : (
+      {item.emailMessageId === null || item.emailMessageId === undefined ? null : (
         <Allowed permission="Crm.Email.Read">
           <Inline>
             <Button
