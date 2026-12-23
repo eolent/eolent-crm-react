@@ -563,6 +563,7 @@ function SuppressionList(): ReactNode {
       permission="Crm.Consent.Manage"
       addLabel={t("crm.suppressions.add")}
       editTitle={t("crm.suppressions.add")}
+      editable={false}
       none={t("crm.suppressions.none")}
       deps={[client]}
       load={(signal) => client.get("/api/v1/crm/suppressions", { query: { limit: 100 }, signal })}
