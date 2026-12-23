@@ -29,3 +29,5 @@ export { OptionsPage, optionKinds } from "./option-settings.tsx";
 export { ConsentPage, EmailTemplatesPage, MailboxesPage, RulesPage, ruleKinds } from "./mail-settings.tsx";
 export { AdminPage, AdminForm } from "./admin-page.tsx";
 export type { AdminColumn, AdminFormProps } from "./admin-page.tsx";
+export { ReportsPage, reportKinds } from "./reports.tsx";
+export type { ReportKind } from "./reports.tsx";

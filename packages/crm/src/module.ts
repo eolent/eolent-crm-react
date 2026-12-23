@@ -5,6 +5,7 @@ import { MailReviewPage } from "./email.tsx";
 import { PipelineBoardPage } from "./board.tsx";
 import { OpportunitiesPage } from "./opportunities.tsx";
 import { ConsentPage, EmailTemplatesPage, MailboxesPage, RulesPage } from "./mail-settings.tsx";
+import { ReportsPage } from "./reports.tsx";
 import { OptionsPage } from "./option-settings.tsx";
 import { PipelinesPage } from "./pipeline-settings.tsx";
 import { LeadsPage } from "./leads.tsx";
@@ -67,6 +68,7 @@ export function crmModule(): ModuleRegistration<ComponentType> {
       },
       { id: "crm.rules", path: "/rules", component: RulesPage, permission: "Crm.Rules.Manage" },
       { id: "crm.consent", path: "/consent", component: ConsentPage, permission: "Crm.Consent.Read" },
+      { id: "crm.reports", path: "/reports", component: ReportsPage, permission: "Crm.Reports.Read" },
     ],
     menu: [
       {
@@ -156,6 +158,14 @@ export function crmModule(): ModuleRegistration<ComponentType> {
         order: 95,
         group: "settings",
         permission: "Crm.Consent.Read",
+      },
+      {
+        id: "crm.menu.reports",
+        label: "crm.menu.reports",
+        route: "crm.reports",
+        order: 30,
+        group: "sales",
+        permission: "Crm.Reports.Read",
       },
     ],
     create: [
