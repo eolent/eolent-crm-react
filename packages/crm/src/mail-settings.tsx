@@ -185,6 +185,7 @@ function MailboxForm(props: {
       ? []
       : ([{ name: "active", label: t("crm.state.active"), type: "checkbox" }] as const)),
   ];
+  const initialActive = yes(item?.status !== "paused" && item?.status !== "failed");
   const folders = (values: Readonly<Record<string, string>>): string[] =>
     (values.folders ?? "")
       .split(",")
@@ -206,7 +207,7 @@ function MailboxForm(props: {
         port: item === undefined ? "993" : String(item.port),
         userName: item?.userName ?? "",
         folders: (item?.folders ?? ["INBOX"]).join(", "),
-        active: yes(item?.status !== "paused"),
+        active: initialActive,
         password: "",
       }}
       submit={(values, key) =>
@@ -229,9 +230,10 @@ function MailboxForm(props: {
                 host: text(values, "host"),
                 port: integerOrNull(values.port) as number | null,
                 userName: text(values, "userName"),
-                password: text(values, "password"),
+                password: (values.password ?? "") === "" ? null : (values.password ?? ""),
                 folders: folders(values),
-                active: values.active === "true",
+                // Only a changed checkbox is sent: active=true would turn a failed mailbox on again, and a form that only changed the host must not do that.
+                active: values.active === initialActive ? null : values.active === "true",
               },
               headers: { "If-Match": ifMatch(item), "Idempotency-Key": key },
             })
