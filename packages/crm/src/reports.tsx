@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
-import { ProblemAlert, useCulture, useDateTime, useSearchState, useT } from "@eolent/shell";
+import { ProblemAlert, RecordLink, useCulture, useDateTime, useSearchState, useT } from "@eolent/shell";
 import { useResource } from "@eolent/shell/data";
 import {
   Heading,
@@ -72,6 +72,10 @@ export function ReportsPage(): ReactNode {
   const use = takes[kind];
   const owner =
     filters.ownerId !== undefined && !isGuid(filters.ownerId) ? t("crm.reports.ownerInvalid") : undefined;
+  const range =
+    use.range && (filters.from === "" || filters.to === "" || filters.from > filters.to)
+      ? t("crm.reports.rangeInvalid")
+      : undefined;
   return (
     <Stack>
       <Heading level={1}>{t("crm.reports.title")}</Heading>
@@ -169,7 +173,8 @@ export function ReportsPage(): ReactNode {
         ) : null}
       </Inline>
       {owner === undefined ? null : <Text role="alert">{owner}</Text>}
-      {owner === undefined ? <Report kind={kind} filters={filters} /> : null}
+      {range === undefined ? null : <Text role="alert">{range}</Text>}
+      {owner === undefined && range === undefined ? <Report kind={kind} filters={filters} /> : null}
     </Stack>
   );
 }
@@ -492,7 +497,9 @@ function StaleReport(props: { readonly filters: Filters }): ReactNode {
               {read.result.value.items.map((row) => (
                 <TableRow key={row.id}>
                   <TableCell>
-                    <a href={`/deals/${row.id}`}>{row.name}</a>
+                    <RecordLink base="/deals" id={row.id}>
+                      {row.name}
+                    </RecordLink>
                   </TableCell>
                   <TableCell>{pipelines.stageName(row.stageId)}</TableCell>
                   <TableCell>
