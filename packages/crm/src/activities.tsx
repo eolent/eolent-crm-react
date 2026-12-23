@@ -10,6 +10,7 @@ import { Badge, Button, Dialog, Inline, Spinner, Stack, Text } from "@eolent/ui"
 import type { GridColumn } from "@eolent/ui";
 import type { CrmSortableProperties } from "./api.ts";
 import { useClient } from "./client.tsx";
+import { EmailView } from "./email.tsx";
 import { isGuid, recordLink, toInstant } from "./record.ts";
 import type { ActivityResponse, RecordRef } from "./record.ts";
 
@@ -194,6 +195,7 @@ function ActivityBody(props: {
   const dateTime = useDateTime();
   const kindName = useKindName();
   const change = useChange();
+  const [reading, setReading] = useState(false);
   const activity = useResource(
     (signal) => client.get("/api/v1/crm/activities/{activityId}", { path: { activityId: props.id }, signal }),
     [client, props.id],
@@ -217,6 +219,26 @@ function ActivityBody(props: {
       <Text tone="muted">{dateTime(when)}</Text>
       {item.location === null ? null : <Text>{item.location}</Text>}
       {item.body === null ? null : <Text>{item.body}</Text>}
+      {item.emailMessageId === null || item.emailMessageId === undefined ? null : (
+        <Allowed permission="Crm.Email.Read">
+          <Inline>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setReading(true);
+              }}
+            >
+              {t("crm.activity.openMessage")}
+            </Button>
+          </Inline>
+          <EmailView
+            id={reading ? item.emailMessageId : undefined}
+            onClose={() => {
+              setReading(false);
+            }}
+          />
+        </Allowed>
+      )}
       {change.problem === undefined ? null : <ProblemAlert problem={change.problem} />}
       <FormActions>
         {item.kind === "task" ? (

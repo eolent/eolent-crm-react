@@ -22,7 +22,7 @@ const numberOrNull = (value: string | undefined): number | null => {
   return text === "" ? null : Number(text);
 };
 
-/** The pipelines of the tenant and their stages (`Crm.Pipelines.Manage` changes them): a pipeline is renamed or turned off, never deleted (a turned-off pipeline leaves this list: the description of the list operation has no `includeInactive` yet, so turning one on again waits for it); its stages are renamed, given a probability and a position, or added at the end. */
+/** The pipelines of the tenant and their stages (`Crm.Pipelines.Manage` changes them): a pipeline is renamed or turned off, never deleted (a turned-off pipeline stays on this list, marked, and can be turned on again); its stages are renamed, given a probability and a position, or added at the end. */
 export function PipelinesPage(): ReactNode {
   const t = useT();
   const client = useClient();
@@ -69,7 +69,7 @@ export function PipelinesPage(): ReactNode {
       base="/pipelines"
       deps={[client]}
       load={async (_query, signal) => {
-        const read = await client.get("/api/v1/crm/pipelines", { signal });
+        const read = await client.get("/api/v1/crm/pipelines", { query: { includeInactive: true }, signal });
         return { items: read.items, nextCursor: null };
       }}
       columns={columns}
@@ -197,7 +197,7 @@ function PipelineDetail(props: {
     <RecordSection<PipelineResponse>
       key={props.id}
       load={async (signal) => {
-        const read = await client.get("/api/v1/crm/pipelines", { signal });
+        const read = await client.get("/api/v1/crm/pipelines", { query: { includeInactive: true }, signal });
         const found = read.items.find((pipeline) => pipeline.id === props.id);
         if (found === undefined) {
           throw new Error("The pipeline is gone.");
@@ -222,6 +222,19 @@ function PipelineDetail(props: {
             client.patch("/api/v1/crm/pipelines/{pipelineId}", {
               path: { pipelineId: pipeline.id },
               body: { name: null, active: false },
+              headers: { "If-Match": ifMatch(pipeline), "Idempotency-Key": key },
+            }),
+        },
+        {
+          id: "turnOn",
+          label: t("crm.pipelines.turnOn"),
+          permission: "Crm.Pipelines.Manage",
+          shown: (pipeline) => !pipeline.active,
+          success: null,
+          run: (pipeline, key) =>
+            client.patch("/api/v1/crm/pipelines/{pipelineId}", {
+              path: { pipelineId: pipeline.id },
+              body: { name: null, active: true },
               headers: { "If-Match": ifMatch(pipeline), "Idempotency-Key": key },
             }),
         },

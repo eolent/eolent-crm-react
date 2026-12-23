@@ -6,7 +6,7 @@ import { useChange, useResource } from "@eolent/shell/data";
 import { Badge, Button, Input, Inline, Spinner, Stack, Text } from "@eolent/ui";
 import { useClient } from "./client.tsx";
 
-/** The tags of a record: the labels and a box to add one (up to 50 per record, the backend counts). Removing a tag waits for the backend description to declare the `label` query parameter of the delete operation. */
+/** The tags of a record: the labels and a box to add one (up to 50 per record, the backend counts). A tag is removed with its own button (`label` query parameter). */
 export function RecordTags(props: {
   readonly recordKind: "lead" | "opportunity" | "person" | "company";
   readonly recordId: string;
@@ -40,7 +40,37 @@ export function RecordTags(props: {
       ) : (
         <Inline>
           {items.map((tag) => (
-            <Badge key={tag}>{tag}</Badge>
+            <Inline key={tag}>
+              <Badge>{tag}</Badge>
+              {props.readOnly ? null : (
+                <Allowed permission={props.permission ?? "Crm.Leads.Update"}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label={t("crm.tags.remove", { tag })}
+                    disabled={change.pending}
+                    onClick={() => {
+                      void change
+                        .run(
+                          () =>
+                            client.delete("/api/v1/crm/tags/{recordKind}/{recordId}", {
+                              path: { recordKind: props.recordKind, recordId: props.recordId },
+                              query: { label: tag },
+                            }),
+                          { failure: "toast" },
+                        )
+                        .then((result) => {
+                          if (result !== undefined) {
+                            tags.reload();
+                          }
+                        });
+                    }}
+                  >
+                    ×
+                  </Button>
+                </Allowed>
+              )}
+            </Inline>
           ))}
         </Inline>
       )}
