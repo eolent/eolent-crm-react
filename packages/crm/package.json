@@ -1,6 +1,6 @@
 {
   "name": "@eolent/crm",
-  "version": "0.2.0-alpha.14",
+  "version": "0.2.0-alpha.15",
   "description": "The CRM screens of Eolent: leads, deals, timeline, e-mail, pipelines and reports, as a frontend module for the shell. An add-on module, released with eolent-crm-dotnet.",
   "license": "Apache-2.0",
   "repository": {
