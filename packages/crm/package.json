@@ -26,10 +26,10 @@
     "react": "^19.0.0"
   },
   "devDependencies": {
-    "@eolent/api-client": "0.2.0-alpha.14",
-    "@eolent/core": "0.2.0-alpha.14",
-    "@eolent/shell": "0.2.0-alpha.14",
-    "@eolent/ui": "0.2.0-alpha.14",
+    "@eolent/api-client": "0.2.0-alpha.15",
+    "@eolent/core": "0.2.0-alpha.15",
+    "@eolent/shell": "0.2.0-alpha.15",
+    "@eolent/ui": "0.2.0-alpha.15",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.0",
