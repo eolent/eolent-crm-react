@@ -45,7 +45,7 @@ Status: S0 to S8 are built (S6 in three pull requests, S6c using the backend par
 
 ## Release
 
-Nothing is published from here. `docs/before-release.md` lists what the release switches: the version and the kit peer range, the public repository and its protection, the `release` environment, the catalog entry in the hub. The kit is already released, so it has no "from source" item; the kernel from-source state belongs to the backend repository.
+Released from here as `0.2.0-alpha.14` (`docs/releasing.md`). The release switched: the version and the kit peer range, the public repository and its protection, the `release` environment, the catalog entry in the hub. The kit is already released, so it has no "from source" item; the kernel from-source state belongs to the backend repository.
 
 ## Risks
 
