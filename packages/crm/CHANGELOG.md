@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.14
+
+First release of `@eolent/crm` from this repository (`0.1.0-alpha.1` was published from eolent-react): everything below was built before it and is released now, with the backend `Eolent.Crm` `0.2.0-alpha.14`, as one version for all of Eolent (hub ADR 0024). Built and tested against the kit `0.2.0-alpha.14` (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`); the peer range is `>=0.2.0-alpha.13 <0.3.0`. Use it with the backend `0.2.0-alpha.14`, which needs the `files` module installed before `CrmModule`.
+
+### Changed
+
+- The copy of the description and the generated types are taken again from the golden file of `Eolent.Crm` `0.2.0-alpha.14`: a timeline entry now carries the optional `module`, `sourceKind` and `link` fields (entries written by other modules, PRD K1, M4); no screen changed.
+
 ### Added
 
 - The package, with the typed client of the backend module (`createCrmClient`), generated from the golden OpenAPI description of eolent-crm-dotnet, and the messages of the screens (`crmMessages`, English and Czech).
