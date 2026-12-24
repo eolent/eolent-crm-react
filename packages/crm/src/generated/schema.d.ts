@@ -8175,7 +8175,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description The Idempotency-Key was used with a different request. */
+            /** @description Record a fact about a lead, a person, a company or an e-mail address: a kind from the tenant's list, an externalId (unique per kind: a repeat answers 200 with the signal recorded first and writes nothing), when it happened and a small data object (up to 4 KiB; keep personal data out of it). An address is attached to the open lead or the person that has it, or creates a lead with source product when Crm.Signals.CreateLeadForUnknown is on (default) and is refused with 422 Crm.Signals.UnknownSubject when it is off. A signal about a converted lead is recorded for the person it became. Needs Crm.Signals.Record; an agent or a service principal may hold it. Also answered when the Idempotency-Key was used with a different request. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -8778,6 +8778,12 @@ export interface operations {
                             reason: string | null;
                             /** Format: uuid */
                             by: string | null;
+                            /** @default null */
+                            module?: string | null;
+                            /** @default null */
+                            sourceKind?: string | null;
+                            /** @default null */
+                            link?: string | null;
                         }[];
                         nextCursor: string | null;
                     };

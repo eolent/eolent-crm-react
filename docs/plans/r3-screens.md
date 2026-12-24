@@ -2,7 +2,7 @@
 
 Status: proposed 2026-12-20. David asked for step R3 of `CRM-PLAN.md` (strategy repository): the React screens of the CRM add-on. The backend (`eolent-crm-dotnet`, step R2) is code-complete. This plan is reviewed and merged before any screen is written (working rule: plans are Markdown documents in a pull request).
 
-Sources: `CRM-PLAN.md` is in the private `eolent/strategy` repository; `docs/prd/crm.md` (sections A5, I3, K3, E8 are cited) and `docs/erd/crm.md` are in the hub `eolent/eolent`; `openapi/crm.v1.json` and `docs/before-release.md` are in `eolent/eolent-crm-dotnet`.
+Sources: `CRM-PLAN.md` is in the private `eolent/strategy` repository; `docs/prd/crm.md` (sections A5, I3, K3, E8 are cited) and `docs/erd/crm.md` are in the hub `eolent/eolent`; `openapi/crm.v1.json` is in `eolent/eolent-crm-dotnet`.
 
 ## Goal
 

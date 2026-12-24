@@ -1,6 +1,6 @@
 # Using @eolent/crm in an application
 
-The screens of the CRM module for an Eolent shell. The backend is [eolent-crm-dotnet](https://github.com/eolent/eolent-crm-dotnet); the specification is the hub's `docs/prd/crm.md`. Nothing is published yet (see [before-release.md](before-release.md)).
+The screens of the CRM module for an Eolent shell. The backend is [eolent-crm-dotnet](https://github.com/eolent/eolent-crm-dotnet); the specification is the hub's `docs/prd/crm.md`. It is released with the backend, with the same version (see [releasing.md](releasing.md)).
 
 ## Wire it
 
