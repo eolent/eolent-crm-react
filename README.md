@@ -8,6 +8,7 @@ The plan for building the screens is [`docs/plans/r3-screens.md`](docs/plans/r3-
 
 | Version of `@eolent/crm` | Kit (`@eolent/*`)         | Backend (`Eolent.Crm`) |
 | ------------------------ | ------------------------- | ---------------------- |
+| `0.2.0-alpha.17`         | `>=0.2.0-alpha.13 <0.3.0` | `0.2.0-alpha.17`       |
 | `0.2.0-alpha.15`         | `>=0.2.0-alpha.13 <0.3.0` | `0.2.0-alpha.15`       |
 | `0.2.0-alpha.14`         | `>=0.2.0-alpha.13 <0.3.0` | `0.2.0-alpha.14`       |
 
