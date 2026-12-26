@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.16
+
+**Upgrade from `0.2.0-alpha.15`:** install `@eolent/crm` `0.2.0-alpha.16` with the backend `Eolent.Crm` `0.2.0-alpha.16`, built and tested against the kit `0.2.0-alpha.16` (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`); the peer range stays `>=0.2.0-alpha.13 <0.3.0`. The backend still needs the `files` module: the host must install `FilesModule` before `CrmModule`. The API description did not change, so the generated types are the same.
+
+- Released with every kernel release at the kernel's version (hub ADR 0024); the package itself did not change.
+
 ## 0.2.0-alpha.15
 
 **Upgrade from `0.2.0-alpha.14`:** install `@eolent/crm` `0.2.0-alpha.15` with the backend `Eolent.Crm` `0.2.0-alpha.15`, built and tested against the kit `0.2.0-alpha.15` (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`); the peer range stays `>=0.2.0-alpha.13 <0.3.0`. The backend still needs the `files` module: the host must install `FilesModule` before `CrmModule`. The API description did not change, so the generated types are the same.

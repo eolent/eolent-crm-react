@@ -1,6 +1,6 @@
 {
   "name": "@eolent/crm",
-  "version": "0.2.0-alpha.15",
+  "version": "0.2.0-alpha.16",
   "description": "The CRM screens of Eolent: leads, deals, timeline, e-mail, pipelines and reports, as a frontend module for the shell. An add-on module, released with eolent-crm-dotnet.",
   "license": "Apache-2.0",
   "repository": {
@@ -26,10 +26,10 @@
     "react": "^19.0.0"
   },
   "devDependencies": {
-    "@eolent/api-client": "0.2.0-alpha.15",
-    "@eolent/core": "0.2.0-alpha.15",
-    "@eolent/shell": "0.2.0-alpha.15",
-    "@eolent/ui": "0.2.0-alpha.15",
+    "@eolent/api-client": "0.2.0-alpha.16",
+    "@eolent/core": "0.2.0-alpha.16",
+    "@eolent/shell": "0.2.0-alpha.16",
+    "@eolent/ui": "0.2.0-alpha.16",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.0",
