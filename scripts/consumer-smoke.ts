@@ -18,7 +18,7 @@ writeFileSync(
   JSON.stringify({ name: "consumer", private: true, type: "module" }),
 );
 // The package with its peer dependencies at the versions it is built against (the kit from npm), as an application installs them.
-const kit = "0.2.0-alpha.15";
+const kit = "0.2.0-alpha.17";
 run("npm", [
   "install",
   "--no-audit",
