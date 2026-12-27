@@ -12,8 +12,8 @@ importers:
         specifier: 0.18.5
         version: 0.18.5
       '@eolent/shell':
-        specifier: 0.2.0-alpha.17
-        version: 0.2.0-alpha.17(@eolent/ui@0.2.0-alpha.17(@types/react@19.3.0)(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.0)(react@19.3.1)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.0)(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.0)(react@19.3.1)
       '@eslint-react/eslint-plugin':
         specifier: 5.30.8
         version: 5.30.8(eslint@10.15.0)(typescript@6.0.3)
@@ -48,17 +48,17 @@ importers:
   packages/crm:
     devDependencies:
       '@eolent/api-client':
-        specifier: 0.2.0-alpha.17
-        version: 0.2.0-alpha.17
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18
       '@eolent/core':
-        specifier: 0.2.0-alpha.17
-        version: 0.2.0-alpha.17(@types/react@19.3.0)(react@19.3.1)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@types/react@19.3.0)(react@19.3.1)
       '@eolent/shell':
-        specifier: 0.2.0-alpha.17
-        version: 0.2.0-alpha.17(@eolent/ui@0.2.0-alpha.17(@types/react@19.3.0)(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.0)(react@19.3.1)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.0)(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.0)(react@19.3.1)
       '@eolent/ui':
-        specifier: 0.2.0-alpha.17
-        version: 0.2.0-alpha.17(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       '@testing-library/dom':
         specifier: 10.4.2
         version: 10.4.2
@@ -234,11 +234,11 @@ packages:
     resolution: {integrity: sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA==}
     engines: {node: '>=20.19.0'}
 
-  '@eolent/api-client@0.2.0-alpha.17':
-    resolution: {integrity: sha512-G21oGqq5W42fRjVz9zKyqNdQ0uf80L6RDzDc9RM9PG17azMqIV6oVElAwXfsyHCbwXrT5ilpBKuEx0bEW6ol2A==}
+  '@eolent/api-client@0.2.0-alpha.18':
+    resolution: {integrity: sha512-vhKqCozDS4UQvNMomsNsK9pVaB2yalkEsmK894g5HUspeG4/x2DGiO6pb0ZRoKEHi5VtzMWQp9VEyClxEpPLkQ==}
 
-  '@eolent/core@0.2.0-alpha.17':
-    resolution: {integrity: sha512-7HWLC69vZCUmlPc+JcBc/Gv5GtecibqhK50bQOyhLkBuwgjkdrU7Rj58w5GRYMO8uCeyTcwkJjyjkovAGRM1zA==}
+  '@eolent/core@0.2.0-alpha.18':
+    resolution: {integrity: sha512-2RM93xHgbitcehWkzIdpgzr+TWTzX6bxUIvec2cby4O2InSG+JeeOndVjVlRl3vvorjOSifOV1X+P3hEHzaOXg==}
     peerDependencies:
       '@types/react': ^19.0.0
       oidc-client-ts: ^3.5.0
@@ -251,14 +251,14 @@ packages:
       react:
         optional: true
 
-  '@eolent/shell@0.2.0-alpha.17':
-    resolution: {integrity: sha512-+u4TVuG2xclnOav1do+3IOSVQrtm9Z0QvzOe+S4ugt5uwwXrslcIAZrc+y1oFdOOiTCT24gP5ie05OopT4WKUQ==}
+  '@eolent/shell@0.2.0-alpha.18':
+    resolution: {integrity: sha512-5jylcwqySfzE8Hrem7iIqF8sFqyzeqlsTcSDFE/SQltXMemwlEj1uJWWNjLBKdgLvwqh7gVtxANvWrv9Y8VRkg==}
     peerDependencies:
       '@eolent/ui': '>=0.2.0-alpha.0 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/ui@0.2.0-alpha.17':
-    resolution: {integrity: sha512-1p1+epoYpij/TAAQv3GCXu80fVaqDWMmlc4Ggtv8sZRdX3Gg/wW5cf0szU1O1aOWFWv3f63+wzctwnjXUbWYGQ==}
+  '@eolent/ui@0.2.0-alpha.18':
+    resolution: {integrity: sha512-lj6AgZ2Az1mFIBd9lNgpHk2gnZfxekrz+Tvd8Bcup4bVEo5So5ePhghRnuB+5qvGh0PQonNc3n9TukC/jhJshA==}
     peerDependencies:
       react: ^19.0.0
       tailwindcss: ^4.0.0
@@ -1178,8 +1178,8 @@ packages:
     resolution: {integrity: sha512-Yg7+ztRkqslMAS2iFaU+Oa4KTSidr63OsFGlOrJoW981kIYO3CGCS3wA95P1mUi/IVSJkn0D479KTJpVpvFNuw==}
     engines: {node: '>=18'}
 
-  intl-messageformat@12.2.1:
-    resolution: {integrity: sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA==}
+  intl-messageformat@12.2.2:
+    resolution: {integrity: sha512-tDkCDsIeW9iuvFeowjsbwmGZbYUbnqVkanDlgkzUZl1H5Um7Tp7OJEHNeUpW5MQo5MxEM2XzPt8IZJ5TFv47YQ==}
 
   is-extglob@2.1.1:
     resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
@@ -2031,25 +2031,25 @@ snapshots:
 
   '@csstools/css-tokenizer@4.0.3': {}
 
-  '@eolent/api-client@0.2.0-alpha.17': {}
+  '@eolent/api-client@0.2.0-alpha.18': {}
 
-  '@eolent/core@0.2.0-alpha.17(@types/react@19.3.0)(react@19.3.1)':
+  '@eolent/core@0.2.0-alpha.18(@types/react@19.3.0)(react@19.3.1)':
     optionalDependencies:
       '@types/react': 19.3.0
       react: 19.3.1
 
-  '@eolent/shell@0.2.0-alpha.17(@eolent/ui@0.2.0-alpha.17(@types/react@19.3.0)(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.0)(react@19.3.1)':
+  '@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.0)(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
-      '@eolent/api-client': 0.2.0-alpha.17
-      '@eolent/core': 0.2.0-alpha.17(@types/react@19.3.0)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.17(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
-      intl-messageformat: 12.2.1
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.0)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      intl-messageformat: 12.2.2
       react: 19.3.1
     transitivePeerDependencies:
       - '@types/react'
       - oidc-client-ts
 
-  '@eolent/ui@0.2.0-alpha.17(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
+  '@eolent/ui@0.2.0-alpha.18(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
     dependencies:
       '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
@@ -3010,7 +3010,7 @@ snapshots:
 
   index-to-position@1.2.0: {}
 
-  intl-messageformat@12.2.1:
+  intl-messageformat@12.2.2:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23

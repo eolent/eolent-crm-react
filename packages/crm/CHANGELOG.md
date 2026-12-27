@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.18
+
+**Upgrade from `0.2.0-alpha.17`:** raise `@eolent/crm` to `0.2.0-alpha.18`, and use it with the backend `Eolent.Crm` `0.2.0-alpha.18`. The package is built and tested against the kit `0.2.0-alpha.18` (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`), one version for all of Eolent (hub ADR 0024); the peer ranges are as listed under Changed below.
+
 ### Added
 
 - The screens in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese and Simplified Chinese: lazy files exported as `crmLanguages`, machine drafts that are unreviewed. Register `{ ...crmMessages, ...crmLanguages }` and the catalog loads a language when the person chooses it.
@@ -9,6 +13,11 @@
 ### Changed
 
 - **Breaking:** the peer range of `@eolent/shell` is now `>=0.2.0-alpha.16 <0.3.0`: the first release with the language picker and lazy languages. **Breaking for applications on the kit `0.2.0-alpha.13` to `0.2.0-alpha.15`:** raise the kit to `0.2.0-alpha.16` or later first (this version needs it to install).
+
+### Other changes
+
+- Release workflow: an alpha goes to the npm dist-tag `latest` while no stable version of the package exists, as the kit's workflow does (a placeholder such as `0.0.0-reserve.0` is not stable).
+- README: an Install section that names the exact version (`npm view` can answer a placeholder while no stable version exists).
 
 ## 0.2.0-alpha.17
 
