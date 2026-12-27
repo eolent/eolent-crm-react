@@ -8,7 +8,7 @@ The screens of the CRM module for an Eolent shell. The backend is [eolent-crm-do
 import { CrmClientProvider, crmMessages, crmModule, createCrmClient } from "@eolent/crm";
 
 registry.register(crmModule());
-catalog.register("crm", crmMessages);
+catalog.register("crm", { ...crmMessages, ...crmLanguages });
 
 const crm = createCrmClient({ baseUrl, getToken: () => session.getToken() });
 // <CrmClientProvider client={crm}> around the shell

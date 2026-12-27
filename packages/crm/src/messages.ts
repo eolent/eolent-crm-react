@@ -1,6 +1,6 @@
 import type { ModuleMessages } from "@eolent/shell/data";
 
-/** The texts of the CRM screens, by culture; every key starts with `crm.` (register them with `createMessageCatalog().register("crm", crmMessages)`). */
+/** The texts of the CRM screens, by culture; every key starts with `crm.` (register them with `createMessageCatalog().register("crm", { ...crmMessages, ...crmLanguages })`). */
 export const crmMessages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   en: {
     "crm.menu.leads": "Leads",

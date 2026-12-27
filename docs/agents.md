@@ -21,7 +21,7 @@ For an AI agent (or a person) changing this repository or wiring the package int
 ## Wire the package into an application (for a host agent)
 
 1. `npm install @eolent/crm` plus the kit peer dependencies at the version range in its `package.json`.
-2. Follow [using.md](using.md): `registry.register(crmModule())`, `catalog.register("crm", crmMessages)`, `CrmClientProvider`.
+2. Follow [using.md](using.md): `registry.register(crmModule())`, `catalog.register("crm", { ...crmMessages, ...crmLanguages })`, `CrmClientProvider`.
 3. Give the signed-in people the `Crm.*` permissions they need; check the menu shows only what they may do.
 4. To show the timeline on another module's record page, render `<CrmTimeline record={{ kind: "external", module: "…", entityType: "…", entityId: "…" }} />`.
 5. Do not expect the CRM parts on the Parties pages until the related-part seam exists (see using.md).

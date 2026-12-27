@@ -53,13 +53,27 @@ function shapeOf(text: string, culture: string): { args: string[]; forms: string
   };
   try {
     walk(new IntlMessageFormat(text, culture).getAst());
-  } catch {
-    // A text that is not valid ICU in English either (an example of a number pattern such as {counter:0000}) is a plain text for the shell: compare its braces only.
-    for (const match of text.matchAll(/\{(\w+)/g)) {
-      args.add(match[1] ?? "");
+  } catch (error) {
+    // Only a text that is not valid ICU in English either (an example of a number pattern such as {counter:0000}) is compared by its braces; a translation must parse.
+    if (culture === "en") {
+      for (const match of text.matchAll(/\{(\w+)/g)) {
+        args.add(match[1] ?? "");
+      }
+    } else {
+      throw error;
     }
   }
   return { args: [...args].sort(), forms: forms.sort() };
+}
+
+/** Whether a text is valid ICU: some English texts are examples of a number pattern ({counter:0000}) and are plain text for the shell. */
+function englishParses(text: string): boolean {
+  try {
+    new IntlMessageFormat(text, "en");
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** The plural categories a language needs: those its rules give the integers 0 to 1000, and `other`. */
@@ -88,7 +102,7 @@ describe.each(languages)("the crm screens in %s", (culture) => {
       const own = messages[key] ?? "";
       expect(own.trim(), `${key} is empty`).not.toBe("");
       const base = shapeOf(text, "en");
-      const translated = shapeOf(own, culture);
+      const translated = englishParses(text) ? shapeOf(own, culture) : shapeOf(own, "en");
       expect(translated.args, `${key}: named arguments`).toEqual(base.args);
       const plurals = translated.forms.filter((f) => f.startsWith("plural:"));
       expect(plurals.length, `${key}: plural count`).toBe(
