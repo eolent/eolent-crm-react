@@ -51,18 +51,7 @@ function shapeOf(text: string, culture: string): { args: string[]; forms: string
       }
     }
   };
-  try {
-    walk(new IntlMessageFormat(text, culture).getAst());
-  } catch (error) {
-    // Only a text that is not valid ICU in English either (an example of a number pattern such as {counter:0000}) is compared by its braces; a translation must parse.
-    if (culture === "en") {
-      for (const match of text.matchAll(/\{(\w+)/g)) {
-        args.add(match[1] ?? "");
-      }
-    } else {
-      throw error;
-    }
-  }
+  walk(new IntlMessageFormat(text, culture).getAst());
   return { args: [...args].sort(), forms: forms.sort() };
 }
 
@@ -74,6 +63,11 @@ function englishParses(text: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** The brace groups of a text, as written. */
+function bracesOf(text: string): string[] {
+  return text.match(/\{[^}]*\}/g) ?? [];
 }
 
 /** The plural categories a language needs: those its rules give the integers 0 to 1000, and `other`. */
@@ -101,8 +95,14 @@ describe.each(languages)("the crm screens in %s", (culture) => {
     for (const [key, text] of Object.entries(english)) {
       const own = messages[key] ?? "";
       expect(own.trim(), `${key} is empty`).not.toBe("");
+      if (!englishParses(text)) {
+        // An English text that is an example of a number pattern ({counter:0000}) is plain text for the shell: its translation keeps every brace group as it is, and, like every text, no ASCII apostrophe.
+        expect(bracesOf(own), `${key}: brace groups`).toEqual(bracesOf(text));
+        expect(own, `${key}: apostrophe`).not.toContain("'");
+        continue;
+      }
       const base = shapeOf(text, "en");
-      const translated = englishParses(text) ? shapeOf(own, culture) : shapeOf(own, "en");
+      const translated = shapeOf(own, culture);
       expect(translated.args, `${key}: named arguments`).toEqual(base.args);
       const plurals = translated.forms.filter((f) => f.startsWith("plural:"));
       expect(plurals.length, `${key}: plural count`).toBe(
