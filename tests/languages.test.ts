@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
-import { crmMessages } from "../packages/crm/src/messages.ts";
+import { crmLanguages, crmMessages } from "../packages/crm/src/messages.ts";
 
 // The languages of the languages plan (eolent/eolent docs/languages.md): every language of the list other than English and Czech has a file with exactly the keys of English,
 // the named arguments of each message, and the plural forms the language needs (Polish `one`, `few`, `many`, `other`; Japanese `other`); a message is valid ICU.
@@ -119,5 +119,29 @@ describe.each(languages)("the crm screens in %s", (culture) => {
         `${key}: select forms`,
       ).toEqual(base.forms.filter((f) => f.startsWith("select:")));
     }
+  });
+});
+
+describe("the exported languages of the crm screens", () => {
+  it("are the ten languages, each loader giving the file of its language with the keys of English", async () => {
+    expect(Object.keys(crmLanguages).sort()).toEqual([...languages].sort());
+    for (const culture of languages) {
+      const loader = crmLanguages[culture];
+      expect(typeof loader, `${culture} must be a lazy loader`).toBe("function");
+      const loaded = (await (loader as () => Promise<{ default: Messages }>)()).default;
+      expect(Object.keys(loaded).sort(), `${culture}: keys of the loaded file`).toEqual(
+        Object.keys(english).sort(),
+      );
+      const own = (await import(
+        join(import.meta.dirname, "..", "packages", "crm", "src", `messages.${culture}.ts`)
+      )) as { default: Messages };
+      expect(loaded, `${culture}: the loader loads messages.${culture}.ts`).toBe(own.default);
+    }
+  });
+
+  it("need the plural categories of their language (Polish: one, few, many, other)", () => {
+    expect(requiredPlurals("pl")).toEqual(["few", "many", "one", "other"]);
+    expect(requiredPlurals("ja")).toEqual(["other"]);
+    expect(requiredPlurals("de")).toEqual(["one", "other"]);
   });
 });
