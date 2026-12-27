@@ -12,7 +12,7 @@ In the web project of an application made with `eolent new ... --web`, at the sa
 npm install @eolent/crm@0.2.0-alpha.17      # use the version of your application's other @eolent/* packages
 ```
 
-A prerelease is published under the dist-tag `next`, and `latest` may still show the placeholder `0.0.0-reserve.0`: always give the version. Then register the module as [`docs/using.md`](docs/using.md) says: `registry.register(crmModule())`, `catalog.register("crm", crmMessages)` and `CrmClientProvider`.
+A prerelease is published under the dist-tag `next`, and `latest` may still show the placeholder `0.0.0-reserve.0`: always give the version. Then register the module as [`docs/using.md`](docs/using.md) says: `registry.register(crmModule())`, `catalog.register("crm", { ...crmMessages, ...crmLanguages })` and `CrmClientProvider`.
 
 The plan for building the screens is [`docs/plans/r3-screens.md`](docs/plans/r3-screens.md).
 

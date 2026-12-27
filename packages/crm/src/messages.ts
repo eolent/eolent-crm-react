@@ -1,4 +1,6 @@
-/** The texts of the CRM screens, by culture; every key starts with `crm.` (register them with `createMessageCatalog().register("crm", crmMessages)`). */
+import type { ModuleMessages } from "@eolent/shell/data";
+
+/** The texts of the CRM screens, by culture; every key starts with `crm.` (register them with `createMessageCatalog().register("crm", { ...crmMessages, ...crmLanguages })`). */
 export const crmMessages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   en: {
     "crm.menu.leads": "Leads",
@@ -724,4 +726,18 @@ export const crmMessages: Readonly<Record<string, Readonly<Record<string, string
     "crm.history.none": "Zatím žádné změny.",
     "crm.history.entry": "{at}: {from} → {to}",
   },
+};
+
+/** The other languages of the CRM screens, one lazy file each (`messages.de.ts`, ...; German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese, Simplified Chinese; machine drafts, unreviewed). Register them with the English and Czech texts: `catalog.register("crm", { ...crmMessages, ...crmLanguages })`; the catalog loads a language when the person chooses it. */
+export const crmLanguages: Readonly<Record<string, ModuleMessages>> = {
+  de: () => import("./messages.de.ts"),
+  es: () => import("./messages.es.ts"),
+  fr: () => import("./messages.fr.ts"),
+  it: () => import("./messages.it.ts"),
+  "pt-BR": () => import("./messages.pt-BR.ts"),
+  pl: () => import("./messages.pl.ts"),
+  nl: () => import("./messages.nl.ts"),
+  sk: () => import("./messages.sk.ts"),
+  ja: () => import("./messages.ja.ts"),
+  "zh-Hans": () => import("./messages.zh-Hans.ts"),
 };

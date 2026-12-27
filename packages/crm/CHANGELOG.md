@@ -1,5 +1,15 @@
 # @eolent/crm
 
+## Unreleased
+
+### Added
+
+- The screens in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese and Simplified Chinese: lazy files exported as `crmLanguages`, machine drafts that are unreviewed. Register `{ ...crmMessages, ...crmLanguages }` and the catalog loads a language when the person chooses it.
+
+### Changed
+
+- **Breaking:** the peer range of `@eolent/shell` is now `>=0.2.0-alpha.16 <0.3.0`: the first release with the language picker and lazy languages. **Breaking for applications on the kit `0.2.0-alpha.13` to `0.2.0-alpha.15`:** raise the kit to `0.2.0-alpha.16` or later first (this version needs it to install).
+
 ## 0.2.0-alpha.17
 
 **Upgrade from `0.2.0-alpha.15`:** install `@eolent/crm` `0.2.0-alpha.17` with the backend `Eolent.Crm` `0.2.0-alpha.17`, built and tested against the kit `0.2.0-alpha.17` (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`); the peer range stays `>=0.2.0-alpha.13 <0.3.0`. The API description did not change, so the generated types are the same.

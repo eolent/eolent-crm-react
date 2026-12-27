@@ -61,6 +61,7 @@ All screens of [the plan](https://github.com/eolent/eolent-crm-react/blob/main/d
 - `ReportsPage` (function): The six reports (pipeline, sales, conversion by source, activity, stale deals, lifecycle funnel) with the filters each takes (range, owner, pipeline, source); the report is kept in the address (`?report=`). Needs `Crm.Reports.Read`.
 - `reportKinds` (const): The reports `ReportsPage` offers.
 - `ReportKind` (type): One of them.
-- `crmMessages` (const): The texts of the screens by culture (`en`, `cs`); every key starts with `crm.`. Register them with `createMessageCatalog().register("crm", crmMessages)`.
+- `crmLanguages` (value): The other languages of the CRM screens, one lazy file each (German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese, Simplified Chinese; machine drafts, unreviewed): register with `catalog.register("crm", { ...crmMessages, ...crmLanguages })` and the catalog loads a language when the person chooses it. Needs `@eolent/shell` 0.2.0-alpha.16 or later.
+- `crmMessages` (const): The texts of the screens by culture (`en`, `cs`); every key starts with `crm.`. Register them with `createMessageCatalog().register("crm", { ...crmMessages, ...crmLanguages })`.
 
 Source and documentation: https://github.com/eolent/eolent-crm-react. Licence: Apache-2.0.
