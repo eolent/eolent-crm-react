@@ -7,6 +7,7 @@
 **Upgrade from `0.2.0-alpha.18`:** raise `@eolent/crm` to `0.2.0-alpha.19`, and use it with the backend `Eolent.Crm` `0.2.0-alpha.19`. The package is built and tested against the kit `0.2.0-alpha.19` (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`), one version for all of Eolent (hub ADR 0024); the peer ranges are unchanged.
 
 - Released with every kit release at the kit's version; no change to the screens or the exports in this release.
+- The lock file follows the kit's `0.2.0-alpha.19`. The published peer ranges of `@eolent/ui` and `@eolent/shell` are unchanged; only the lock's own record of the resolved peer set of `@eolent/ui` under `@eolent/shell` now includes `react-dom` (a detail of how pnpm writes the lock, as it already did for the package's own entry).
 
 ## 0.2.0-alpha.18
 
