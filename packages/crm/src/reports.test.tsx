@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ReportsPage } from "./index.ts";
-import { Wrapper, fakeClient } from "./test-support.tsx";
+import { Wrapper, fakeClient, tablesAreValid } from "./test-support.tsx";
 
 afterEach(cleanup);
 
@@ -34,8 +34,9 @@ describe("ReportsPage", () => {
       </Wrapper>,
     );
     expect(await screen.findByText("Proposal")).toBeTruthy();
-    expect(container.querySelector("tr thead, th tr, thead th thead")).toBeNull();
-    expect(container.querySelector("thead > tr > th")).not.toBeNull();
+    const result = tablesAreValid(container);
+    expect(result.tables).toBeGreaterThan(0);
+    expect(result.problems).toEqual([]);
   });
 
   it("shows the pipeline report with a range", async () => {
