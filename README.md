@@ -9,7 +9,7 @@ Screens built (plan slices S0-S8): leads, My tasks, the timeline and activities,
 In the web project of an application made with `eolent new ... --web`, at the same version as the rest of Eolent (the kit and the backend `Eolent.Crm`):
 
 ```bash
-npm install @eolent/crm@0.2.0-alpha.19      # use the version of your application's other @eolent/* packages
+npm install @eolent/crm@0.2.0-alpha.20      # use the version of your application's other @eolent/* packages
 ```
 
 A prerelease is published under the dist-tag `next`, and `latest` may still show the placeholder `0.0.0-reserve.0`: always give the version. Then register the module as [`docs/using.md`](docs/using.md) says: `registry.register(crmModule())`, `catalog.register("crm", { ...crmMessages, ...crmLanguages })` and `CrmClientProvider`.
@@ -18,6 +18,7 @@ The plan for building the screens is [`docs/plans/r3-screens.md`](docs/plans/r3-
 
 | Version of `@eolent/crm` | Kit (`@eolent/*`)         | Backend (`Eolent.Crm`) |
 | ------------------------ | ------------------------- | ---------------------- |
+| `0.2.0-alpha.20`         | `>=0.2.0-alpha.13 <0.3.0` | `0.2.0-alpha.20`       |
 | `0.2.0-alpha.19`         | `>=0.2.0-alpha.13 <0.3.0` | `0.2.0-alpha.19`       |
 | `0.2.0-alpha.18`         | `>=0.2.0-alpha.13 <0.3.0` | `0.2.0-alpha.18`       |
 | `0.2.0-alpha.17`         | `>=0.2.0-alpha.13 <0.3.0` | `0.2.0-alpha.17`       |

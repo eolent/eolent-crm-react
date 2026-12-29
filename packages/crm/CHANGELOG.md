@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.20
+
+**Upgrade from `0.2.0-alpha.19`:** raise `@eolent/crm` to `0.2.0-alpha.20`, and use it with the backend `Eolent.Crm` `0.2.0-alpha.20`. The package is built and tested against the kit `0.2.0-alpha.20` (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`), one version for all of Eolent (hub ADR 0024); the peer ranges are unchanged.
+
+- Released with the kit at the kit's version; the exports are unchanged.
+- Already merged to the main branch since `0.2.0-alpha.19` and so part of this release: the header row of the reports, options and admin tables is now a `thead` of `th` cells (it used the kit's `TableHead` as the `thead` and `TableHeader` as the cell, so a page logged `tr cannot be a child of thead` and a hydration error); tests check the table structure of the reports, options and e-mail template tables (#25).
+- The lock file follows the kit's `0.2.0-alpha.20`; no other package in it changed.
+
 ## 0.2.0-alpha.19
 
 **Upgrade from `0.2.0-alpha.18`:** raise `@eolent/crm` to `0.2.0-alpha.19`, and use it with the backend `Eolent.Crm` `0.2.0-alpha.19`. The package is built and tested against the kit `0.2.0-alpha.19` (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`), one version for all of Eolent (hub ADR 0024); the peer ranges are unchanged.
