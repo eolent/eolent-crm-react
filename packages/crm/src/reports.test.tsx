@@ -26,6 +26,18 @@ const answers = {
 };
 
 describe("ReportsPage", () => {
+  it("builds its tables as valid HTML: the header row is in a thead, the headings are th", async () => {
+    const { client } = fakeClient(answers);
+    const { container } = render(
+      <Wrapper client={client} permissions={["Crm.Reports.Read"]}>
+        <ReportsPage />
+      </Wrapper>,
+    );
+    expect(await screen.findByText("Proposal")).toBeTruthy();
+    expect(container.querySelector("tr thead, th tr, thead th thead")).toBeNull();
+    expect(container.querySelector("thead > tr > th")).not.toBeNull();
+  });
+
   it("shows the pipeline report with a range", async () => {
     const { client, calls } = fakeClient(answers);
     render(
