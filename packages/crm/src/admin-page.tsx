@@ -17,8 +17,8 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableHeader,
+  TableHead,
   TableRow,
   Text,
 } from "@eolent/ui";
@@ -94,14 +94,14 @@ export function AdminPage<T extends { readonly id: string }>(props: {
       {list.result.state === "done" && items.length === 0 ? <Text tone="muted">{props.none}</Text> : null}
       {list.result.state === "done" && items.length > 0 ? (
         <Table>
-          <TableHead>
+          <TableHeader>
             <TableRow>
               {props.columns.map((column) => (
-                <TableHeader key={column.header}>{column.header}</TableHeader>
+                <TableHead key={column.header}>{column.header}</TableHead>
               ))}
-              <TableHeader>{t("crm.options.actions")}</TableHeader>
+              <TableHead>{t("crm.options.actions")}</TableHead>
             </TableRow>
-          </TableHead>
+          </TableHeader>
           <TableBody>
             {items.map((item) => (
               <TableRow key={item.id}>

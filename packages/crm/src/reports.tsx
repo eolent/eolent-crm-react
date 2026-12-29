@@ -13,8 +13,8 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableHeader,
+  TableHead,
   TableRow,
   Text,
 } from "@eolent/ui";
@@ -244,15 +244,15 @@ function PipelineReport(props: { readonly filters: Filters }): ReactNode {
     >
       {read.result.state === "done" ? (
         <Table>
-          <TableHead>
+          <TableHeader>
             <TableRow>
-              <TableHeader>{t("crm.reports.stage")}</TableHeader>
-              <TableHeader>{t("crm.reports.deals")}</TableHeader>
-              <TableHeader>{t("crm.reports.unvalued")}</TableHeader>
-              <TableHeader>{t("crm.reports.value")}</TableHeader>
-              <TableHeader>{t("crm.reports.weighted")}</TableHeader>
+              <TableHead>{t("crm.reports.stage")}</TableHead>
+              <TableHead>{t("crm.reports.deals")}</TableHead>
+              <TableHead>{t("crm.reports.unvalued")}</TableHead>
+              <TableHead>{t("crm.reports.value")}</TableHead>
+              <TableHead>{t("crm.reports.weighted")}</TableHead>
             </TableRow>
-          </TableHead>
+          </TableHeader>
           <TableBody>
             {read.result.value.items.map((row) => (
               <TableRow key={row.stageId}>
@@ -323,16 +323,16 @@ function SalesReport(props: { readonly filters: Filters }): ReactNode {
             </Text>
           </Inline>
           <Table>
-            <TableHead>
+            <TableHeader>
               <TableRow>
-                <TableHeader>{t("crm.field.currency")}</TableHeader>
-                <TableHeader>{t("crm.reports.won")}</TableHeader>
-                <TableHeader>{t("crm.reports.averageWon")}</TableHeader>
-                <TableHeader>{t("crm.reports.averageCycle")}</TableHeader>
-                <TableHeader>{t("crm.reports.medianCycle")}</TableHeader>
-                <TableHeader>{t("crm.reports.velocity")}</TableHeader>
+                <TableHead>{t("crm.field.currency")}</TableHead>
+                <TableHead>{t("crm.reports.won")}</TableHead>
+                <TableHead>{t("crm.reports.averageWon")}</TableHead>
+                <TableHead>{t("crm.reports.averageCycle")}</TableHead>
+                <TableHead>{t("crm.reports.medianCycle")}</TableHead>
+                <TableHead>{t("crm.reports.velocity")}</TableHead>
               </TableRow>
-            </TableHead>
+            </TableHeader>
             <TableBody>
               {read.result.value.currencies.map((row) => (
                 <TableRow key={row.currency ?? ""}>
@@ -373,15 +373,15 @@ function ConversionReport(props: { readonly filters: Filters }): ReactNode {
     >
       {read.result.state === "done" ? (
         <Table>
-          <TableHead>
+          <TableHeader>
             <TableRow>
-              <TableHeader>{t("crm.field.source")}</TableHeader>
-              <TableHeader>{t("crm.reports.leads")}</TableHeader>
-              <TableHeader>{t("crm.reports.qualified")}</TableHeader>
-              <TableHeader>{t("crm.reports.converted")}</TableHeader>
-              <TableHeader>{t("crm.reports.convertedWon")}</TableHeader>
+              <TableHead>{t("crm.field.source")}</TableHead>
+              <TableHead>{t("crm.reports.leads")}</TableHead>
+              <TableHead>{t("crm.reports.qualified")}</TableHead>
+              <TableHead>{t("crm.reports.converted")}</TableHead>
+              <TableHead>{t("crm.reports.convertedWon")}</TableHead>
             </TableRow>
-          </TableHead>
+          </TableHeader>
           <TableBody>
             {read.result.value.items.map((row) => (
               <TableRow key={row.source}>
@@ -421,13 +421,13 @@ function ActivityReport(props: { readonly filters: Filters }): ReactNode {
         <Stack>
           <Heading level={2}>{t("crm.reports.done")}</Heading>
           <Table>
-            <TableHead>
+            <TableHeader>
               <TableRow>
-                <TableHeader>{t("crm.field.owner")}</TableHeader>
-                <TableHeader>{t("crm.reports.kind")}</TableHeader>
-                <TableHeader>{t("crm.reports.count")}</TableHeader>
+                <TableHead>{t("crm.field.owner")}</TableHead>
+                <TableHead>{t("crm.reports.kind")}</TableHead>
+                <TableHead>{t("crm.reports.count")}</TableHead>
               </TableRow>
-            </TableHead>
+            </TableHeader>
             <TableBody>
               {read.result.value.done.map((row) => (
                 <TableRow key={`${row.ownerId ?? ""}:${row.kind}`}>
@@ -440,12 +440,12 @@ function ActivityReport(props: { readonly filters: Filters }): ReactNode {
           </Table>
           <Heading level={2}>{t("crm.reports.overdue")}</Heading>
           <Table>
-            <TableHead>
+            <TableHeader>
               <TableRow>
-                <TableHeader>{t("crm.field.owner")}</TableHeader>
-                <TableHeader>{t("crm.reports.count")}</TableHeader>
+                <TableHead>{t("crm.field.owner")}</TableHead>
+                <TableHead>{t("crm.reports.count")}</TableHead>
               </TableRow>
-            </TableHead>
+            </TableHeader>
             <TableBody>
               {read.result.value.overdueTasks.map((row) => (
                 <TableRow key={row.ownerId ?? ""}>
@@ -485,14 +485,14 @@ function StaleReport(props: { readonly filters: Filters }): ReactNode {
         <Stack>
           {read.result.value.truncated ? <Text tone="muted">{t("crm.reports.truncated")}</Text> : null}
           <Table>
-            <TableHead>
+            <TableHeader>
               <TableRow>
-                <TableHeader>{t("crm.field.name")}</TableHeader>
-                <TableHeader>{t("crm.field.stage")}</TableHeader>
-                <TableHeader>{t("crm.reports.why")}</TableHeader>
-                <TableHeader>{t("crm.reports.lastActivity")}</TableHeader>
+                <TableHead>{t("crm.field.name")}</TableHead>
+                <TableHead>{t("crm.field.stage")}</TableHead>
+                <TableHead>{t("crm.reports.why")}</TableHead>
+                <TableHead>{t("crm.reports.lastActivity")}</TableHead>
               </TableRow>
-            </TableHead>
+            </TableHeader>
             <TableBody>
               {read.result.value.items.map((row) => (
                 <TableRow key={row.id}>
@@ -543,12 +543,12 @@ function FunnelReport(props: { readonly filters: Filters }): ReactNode {
       {read.result.state === "done" ? (
         <Stack>
           <Table>
-            <TableHead>
+            <TableHeader>
               <TableRow>
-                <TableHeader>{t("crm.field.lifecycleStage")}</TableHeader>
-                <TableHeader>{t("crm.reports.entered")}</TableHeader>
+                <TableHead>{t("crm.field.lifecycleStage")}</TableHead>
+                <TableHead>{t("crm.reports.entered")}</TableHead>
               </TableRow>
-            </TableHead>
+            </TableHeader>
             <TableBody>
               {read.result.value.stages.map((row) => (
                 <TableRow key={row.stage}>
@@ -560,14 +560,14 @@ function FunnelReport(props: { readonly filters: Filters }): ReactNode {
           </Table>
           <Heading level={2}>{t("crm.reports.transitions")}</Heading>
           <Table>
-            <TableHead>
+            <TableHeader>
               <TableRow>
-                <TableHeader>{t("crm.reports.from")}</TableHeader>
-                <TableHeader>{t("crm.reports.to")}</TableHeader>
-                <TableHeader>{t("crm.reports.count")}</TableHeader>
-                <TableHeader>{t("crm.reports.medianDays")}</TableHeader>
+                <TableHead>{t("crm.reports.from")}</TableHead>
+                <TableHead>{t("crm.reports.to")}</TableHead>
+                <TableHead>{t("crm.reports.count")}</TableHead>
+                <TableHead>{t("crm.reports.medianDays")}</TableHead>
               </TableRow>
-            </TableHead>
+            </TableHeader>
             <TableBody>
               {read.result.value.transitions.map((row) => (
                 <TableRow key={`${row.from ?? ""}>${row.to}`}>

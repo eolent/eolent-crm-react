@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ConsentPage, EmailTemplatesPage, MailboxesPage, RulesPage } from "./index.ts";
-import { Wrapper, fakeClient, stubDialogs } from "./test-support.tsx";
+import { Wrapper, fakeClient, stubDialogs, tablesAreValid } from "./test-support.tsx";
 
 stubDialogs();
 afterEach(cleanup);
@@ -42,6 +42,21 @@ describe("EmailTemplatesPage", () => {
     await waitFor(() => {
       expect(calls.some((call) => call.method === "POST")).toBe(true);
     });
+  });
+
+  it("builds the generic admin table as valid HTML", async () => {
+    const { client } = fakeClient({
+      "GET /api/v1/crm/email-templates": () => ({ items: [template], fields: [] }),
+    });
+    const { container } = render(
+      <Wrapper client={client} permissions={["Crm.Email.Templates.Manage"]}>
+        <EmailTemplatesPage />
+      </Wrapper>,
+    );
+    expect(await screen.findByText("Hello")).toBeTruthy();
+    const result = tablesAreValid(container);
+    expect(result.tables).toBeGreaterThan(0);
+    expect(result.problems).toEqual([]);
   });
 
   it("offers no change without the permission", async () => {

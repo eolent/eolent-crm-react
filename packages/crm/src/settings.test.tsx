@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { OptionsPage, PipelinesPage } from "./index.ts";
-import { Wrapper, fakeClient, stubDialogs } from "./test-support.tsx";
+import { Wrapper, fakeClient, stubDialogs, tablesAreValid } from "./test-support.tsx";
 
 stubDialogs();
 afterEach(cleanup);
@@ -40,6 +40,33 @@ describe("OptionsPage", () => {
         true,
       );
     });
+  });
+
+  it("builds its table as valid HTML", async () => {
+    const { client } = fakeClient({
+      "GET /api/v1/crm/options/{kind}": () => ({
+        items: [
+          {
+            id: "o1",
+            kind: "lead-source",
+            code: "web",
+            names: { en: "Web" },
+            position: 1,
+            active: true,
+            version: "1",
+          },
+        ],
+      }),
+    });
+    const { container } = render(
+      <Wrapper client={client} permissions={["Crm.Options.Manage"]}>
+        <OptionsPage />
+      </Wrapper>,
+    );
+    expect(await screen.findByText("web")).toBeTruthy();
+    const result = tablesAreValid(container);
+    expect(result.tables).toBeGreaterThan(0);
+    expect(result.problems).toEqual([]);
   });
 
   it("offers no editing without Crm.Options.Manage", async () => {

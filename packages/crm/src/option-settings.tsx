@@ -18,8 +18,8 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableHeader,
+  TableHead,
   TableRow,
   Text,
 } from "@eolent/ui";
@@ -88,17 +88,17 @@ export function OptionsPage(): ReactNode {
       ) : null}
       {values.result.state === "done" ? (
         <Table>
-          <TableHead>
+          <TableHeader>
             <TableRow>
-              <TableHeader>{t("crm.options.code")}</TableHeader>
+              <TableHead>{t("crm.options.code")}</TableHead>
               {languages.map((language) => (
-                <TableHeader key={language}>{t(`crm.options.name.${language}`)}</TableHeader>
+                <TableHead key={language}>{t(`crm.options.name.${language}`)}</TableHead>
               ))}
-              <TableHeader>{t("crm.options.position")}</TableHeader>
-              <TableHeader>{t("crm.field.state")}</TableHeader>
-              <TableHeader>{t("crm.options.actions")}</TableHeader>
+              <TableHead>{t("crm.options.position")}</TableHead>
+              <TableHead>{t("crm.field.state")}</TableHead>
+              <TableHead>{t("crm.options.actions")}</TableHead>
             </TableRow>
-          </TableHead>
+          </TableHeader>
           <TableBody>
             {items.map((item) => {
               const names = item.names as Readonly<Record<string, string | undefined>>;

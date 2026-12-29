@@ -94,3 +94,24 @@ export function Wrapper(props: {
     </I18nProvider>
   );
 }
+
+/** A table built with the kit's parts is valid HTML: it has a thead whose row holds th cells, and no row, thead or th sits where HTML does not allow it (the kit's TableHeader is the thead, TableHead the th). */
+export function tablesAreValid(container: HTMLElement): {
+  readonly tables: number;
+  readonly problems: readonly string[];
+} {
+  const tables = [...container.querySelectorAll("table")];
+  const problems: string[] = [];
+  for (const table of tables) {
+    if (!table.querySelector(":scope > thead > tr > th")) problems.push("a table has no thead > tr > th");
+    for (const th of table.querySelectorAll("th"))
+      if (th.parentElement?.tagName !== "TR") problems.push("a th is not in a tr");
+    for (const tr of table.querySelectorAll("tr"))
+      if (!["THEAD", "TBODY", "TFOOT", "TABLE"].includes(tr.parentElement?.tagName ?? ""))
+        problems.push("a tr is not in a thead, tbody or tfoot");
+    for (const group of table.querySelectorAll("thead, tbody"))
+      if (group.parentElement !== table)
+        problems.push(`a ${group.tagName.toLowerCase()} is not directly in its table`);
+  }
+  return { tables: tables.length, problems };
+}

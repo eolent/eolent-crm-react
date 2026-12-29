@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ReportsPage } from "./index.ts";
-import { Wrapper, fakeClient } from "./test-support.tsx";
+import { Wrapper, fakeClient, tablesAreValid } from "./test-support.tsx";
 
 afterEach(cleanup);
 
@@ -26,6 +26,19 @@ const answers = {
 };
 
 describe("ReportsPage", () => {
+  it("builds its tables as valid HTML: the header row is in a thead, the headings are th", async () => {
+    const { client } = fakeClient(answers);
+    const { container } = render(
+      <Wrapper client={client} permissions={["Crm.Reports.Read"]}>
+        <ReportsPage />
+      </Wrapper>,
+    );
+    expect(await screen.findByText("Proposal")).toBeTruthy();
+    const result = tablesAreValid(container);
+    expect(result.tables).toBeGreaterThan(0);
+    expect(result.problems).toEqual([]);
+  });
+
   it("shows the pipeline report with a range", async () => {
     const { client, calls } = fakeClient(answers);
     render(
